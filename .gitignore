@@ -1,0 +1,23 @@
+# Local instructor notes.
+/instructor-notes.md
+
+# Visual Studio Code specific files/folders.
+/.vscode/*
+
+# Editor swap and backup files.
+*.swp
+*.swo
+*~
+
+# macOS system files.
+.DS_Store
+._*
+
+# Windows system files.
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# Linux system files.
+.directory
+.nfs*
