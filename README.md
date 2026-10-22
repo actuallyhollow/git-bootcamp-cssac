@@ -58,7 +58,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 ### 📖 Credits ###
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
 * **Bootcamp** - Organized by the [Computer Science Student Advisory Council (CSSAC)][cssac-url].
-* **CC BY-NC 4.0** - For learning materials, please check [LICENSE][content-license] file for details.
+* **CC BY-SA 4.0** - For learning materials, please check [LICENSE][content-license] file for details.
 * **MIT-0 No Attribution** - For Java code, please check [LICENSE-CODE][code-license] file for details.
 * **References** - Developed using [Pro Git][progit-url] and the [official Git documentation][gitdocs-url].
 
