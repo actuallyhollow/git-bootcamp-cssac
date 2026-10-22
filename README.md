@@ -4,6 +4,9 @@
 ## Git & GitHub Bootcamp ##
 An introductory, hands-on bootcamp focused on practical version control and collaborative software development using Git and GitHub. Through guided demonstrations and incremental exercises, participants will develop professional Git workflows while building and maintaining a Java-based Inventory Tracker project.
 
+## 🚧 Status ##
+**Baseline Release** - This release offers the bootcamp overview, preparation guide, and working Java starter project.
+
 ### 🎯 Goals ###
 1. **Understand Version Control** - Learn how Git tracks changes, records project history, and manages file lifecycle.
 2. **Develop Professional Habits** - Practice atomic conventional commits, inspect history, and safely undo changes.
@@ -55,10 +58,15 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 * **Bootcamp README** - Documents the bootcamp in `README.md`, including its syllabus and preparation.
 * **Legal Licensing** - Defines terms in `LICENSE` for learning materials and `LICENSE-CODE` for Java source code.
 
+### ✏️ Feedback
+* **Report an Issue** - To report a mistake or suggest fixes, please open a ticket on the [Issues][issues-url] tracker.
+* **Join the Discussion** - To ask questions or share critiques, please visit the [Discussions][discussions-url] board.
+* **Show Your Support** - If you found the bootcamp lessons useful in improving your Git skills, consider leaving a ⭐️!
+
 ### 📖 Credits ###
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
 * **Bootcamp** - Organized by the [Computer Science Student Advisory Council (CSSAC)][cssac-url].
-* **CC BY-NC 4.0** - For learning materials, please check [LICENSE][content-license] file for details.
+* **CC BY-SA 4.0** - For learning materials, please check [LICENSE][content-license] file for details.
 * **MIT-0 No Attribution** - For Java code, please check [LICENSE-CODE][code-license] file for details.
 * **References** - Developed using [Pro Git][progit-url] and the [official Git documentation][gitdocs-url].
 
@@ -67,6 +75,8 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 [github-url]: https://github.com/
 [vscode-url]: https://code.visualstudio.com/download
 [pack-url]: https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github
+[issues-url]: https://github.com/actuallyhollow/git-bootcamp-cssac/issues
+[discussions-url]: https://github.com/actuallyhollow/git-bootcamp-cssac/discussions
 [author-url]: https://github.com/actuallyhollow
 [cssac-url]: https://linktr.ee/CCIS_SAC_CS
 [progit-url]: https://git-scm.com/book/en/v2
