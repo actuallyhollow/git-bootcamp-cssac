@@ -4,7 +4,7 @@
 ## Git & GitHub Bootcamp ##
 An introductory, hands-on bootcamp focused on practical version control and collaborative software development using Git and GitHub. Through guided demonstrations and incremental exercises, participants will develop professional Git workflows while building and maintaining a Java-based Inventory Tracker project.
 
-## 🚧 Status ##
+### 🚧 Status ###
 **Baseline Release** - This release offers the bootcamp overview, preparation guide, and working Java starter project.
 
 ### 🎯 Goals ###
@@ -61,7 +61,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 ### ✏️ Feedback
 * **Report an Issue** - To report a mistake or suggest fixes, please open a ticket on the [Issues][issues-url] tracker.
 * **Join the Discussion** - To ask questions or share critiques, please visit the [Discussions][discussions-url] board.
-* **Show Your Support** - If you found the bootcamp lessons useful in improving your Git skills, consider leaving a ⭐️!
+* **Show Your Support** - If you found the bootcamp helpful in improving your Git skills, consider leaving a ⭐️!
 
 ### 📖 Credits ###
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
