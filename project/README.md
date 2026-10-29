@@ -14,7 +14,7 @@ A lightweight, Java-based console application centered around inventory manageme
 **Running in Visual Studio Code**
 1. **Open Project** - Open `Visual Studio Code`, click `File > Open Folder...` and select the root folder.
 2. **Launch App** - Navigate to [src/main/java/.../Main.java][main-java] and click `Run` above the `main()` method.
-3. **Execute Tests** - Navigate to [src/test/java/.../Test.java][test-java] and click `Run` above the `main()` method.
+3. **Reading Javadocs** - To collapse, press `Ctrl/Cmd + K, Ctrl/Cmd + /` and view them by hovering over method names.
 
 ### 🏛️ Structure ###
 **Source Code**
