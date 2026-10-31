@@ -21,3 +21,6 @@
 *.webp binary
 *.ico binary
 *.pdf binary
+
+# GitHub Linguist language statistics.
+*.md linguist-detectable -linguist-documentation
