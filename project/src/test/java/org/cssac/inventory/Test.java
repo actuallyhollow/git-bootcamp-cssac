@@ -13,7 +13,7 @@ public final class Test {
      *
      * @throws UnsupportedOperationException if instantiated internally or via Reflection
      */
-    private Test() {
+    private Test() throws UnsupportedOperationException {
         throw new UnsupportedOperationException("Test objects cannot be instantiated.");
     }
 
@@ -44,7 +44,7 @@ public final class Test {
             operation.run();
         } catch(Exception actual) {
             Test.doesEqual(expected.getClass(), actual.getClass());
-            return ;
+            return;
         }
 
         throw new AssertionError("Expected " + expected + ", but got nothing.");

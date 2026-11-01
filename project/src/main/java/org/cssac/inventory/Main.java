@@ -13,7 +13,7 @@ public final class Main {
      *
      * @throws UnsupportedOperationException if instantiated internally or via Reflection
      */
-    private Main() {
+    private Main() throws UnsupportedOperationException {
         throw new UnsupportedOperationException("Main objects cannot be instantiated.");
     }
 
@@ -23,7 +23,7 @@ public final class Main {
      * @param args the command-line arguments passed to the program
      * @throws AssertionError if any unit test assertion fails
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws AssertionError {
        Main.runTests();
        Main.runSystem();
     }
@@ -33,7 +33,7 @@ public final class Main {
      *
      * @throws AssertionError if any unit test assertion fails
      */
-    private static void runTests() {
+    private static void runTests() throws AssertionError {
         // Test suites will be introduced in future releases...
     }
 
