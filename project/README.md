@@ -34,7 +34,8 @@ A lightweight, Java-based console application centered around inventory manageme
 ### 📖 Credits
 * **Template** - Designed and developed by [Omar Idris][author-url].
 * **Bootcamp** - Organized by the [Computer Science Student Advisory Council (CSSAC)][cssac-url].
-* **Development** - Extended and maintained by [Your Name][developer-url].
+<!-- ToDo: Uncomment the entry below and replace [Your Name] with your name. -->
+<!-- * **Development** - Extended and maintained by [Your Name][developer-url]. -->
 
 <!-- URL References -->
 [jdk-url]: https://adoptium.net/temurin/releases/?version=17&package=jdk
@@ -42,6 +43,8 @@ A lightweight, Java-based console application centered around inventory manageme
 [pack-url]: https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack
 [author-url]: https://github.com/actuallyhollow
 [cssac-url]: https://linktr.ee/CCIS_SAC_CS
+<!-- ToDo: Uncomment the reference below and replace [https://github.com/your-username] with your GitHub URL. -->
+<!-- [developer-url]: [https://github.com/your-username] -->
 <!-- File References -->
 [main-java]: ./src/main/java/org/cssac/inventory/Main.java
 [test-java]: ./src/test/java/org/cssac/inventory/Test.java
