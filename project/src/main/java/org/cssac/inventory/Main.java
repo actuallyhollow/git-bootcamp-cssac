@@ -1,5 +1,8 @@
 package org.cssac.inventory;
 
+import org.cssac.inventory.model.CatalogTest;
+import org.cssac.inventory.model.ItemTest;
+
 /**
  * Serves as the main entry point of Inventory Tracker system.
  * <p>
@@ -24,8 +27,8 @@ public final class Main {
      * @throws AssertionError if any unit test assertion fails
      */
     public static void main(String[] args) throws AssertionError {
-       Main.runTests();
-       Main.runSystem();
+        Main.runTests();
+        Main.runSystem();
     }
 
     /**
@@ -34,7 +37,8 @@ public final class Main {
      * @throws AssertionError if any unit test assertion fails
      */
     private static void runTests() throws AssertionError {
-        // Test suites will be introduced in future releases...
+        CatalogTest.execute();
+        // ItemTest.execute(); // ToDo: Uncomment after the Catalog commit.
     }
 
     /**
