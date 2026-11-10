@@ -11,12 +11,12 @@ public final class Item {
     private final String id;
     private final String name;
     private int quantity;
-    
+
     /**
      * Instantiates a new Item object.
      * <p>
      * By default, ID is converted to uppercase and whitespaces are trimmed from both ID and name.
-     * 
+     *
      * @param id the unique identifier of the item
      * @param name the name of the item
      * @param quantity the available quantity of the item
@@ -24,7 +24,7 @@ public final class Item {
      */
     public Item(String id, String name, int quantity) throws IllegalArgumentException {
         this.validateState(id, name, quantity);
-        
+
         this.id = id.trim().toUpperCase();
         this.name = name.trim();
         this.quantity = quantity;
@@ -32,7 +32,7 @@ public final class Item {
 
     /**
      * Gets the value of the Item's unique identifier.
-     * 
+     *
      * @return the ID of the Item
      */
     public String getId() {
@@ -41,7 +41,7 @@ public final class Item {
 
     /**
      * Gets the value of the Item's name.
-     * 
+     *
      * @return the name of the Item
      */
     public String getName() {
@@ -50,7 +50,7 @@ public final class Item {
 
     /**
      * Gets the value of the Item's available quantity.
-     * 
+     *
      * @return the quantity of the Item
      */
     public int getQuantity() {
@@ -59,7 +59,7 @@ public final class Item {
 
     /**
      * Adjusts the Item's quantity by adding positive amounts and subtracting negative amounts.
-     * 
+     *
      * @param amount the amount to add or subtract
      * @throws IllegalStateException if amount results in negative quantity
      */
@@ -68,12 +68,12 @@ public final class Item {
             throw new IllegalStateException("Amount results in negative quantity.");
         }
 
-        this.quantity -= amount; // ToDo: After the Catalog commit, fix the quantity adjustment behavior.
+        this.quantity -= amount; // TODO: After the Catalog commit, fix the quantity adjustment behavior.
     }
 
     /**
      * Validates whether the provided internal state is valid for an Item.
-     * 
+     *
      * @param id the unique identifier of the item
      * @param name the name of the item
      * @param quantity the available quantity of the item

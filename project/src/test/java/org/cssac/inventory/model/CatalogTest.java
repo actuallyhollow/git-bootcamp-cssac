@@ -26,7 +26,7 @@ public final class CatalogTest {
     /**
      * Executes the {@link Catalog} unit test suite, preventing further execution upon
      * encountering any failed assertion or unexpected exception.
-     * 
+     *
      * @throws AssertionError if any unit test assertion fails
      */
     public static void execute() throws AssertionError {
@@ -196,7 +196,7 @@ public final class CatalogTest {
         // Act & Assert.
         Test.doesThrow(new IllegalArgumentException(), () -> catalog.record(nullItem));
     }
-    
+
     /**
      * Tests {@link Catalog#record(Item)} method to validate the proper rejection of items with
      * duplicate IDs already present in the Catalog.
@@ -570,5 +570,5 @@ public final class CatalogTest {
         // Assert.
         Test.doesEqual(expectedCount, actualCount);
     }
-    
+
 }

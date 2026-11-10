@@ -67,7 +67,7 @@ public final class Catalog {
         int index = this.locateIndex(item.getId());
 
         if(index == -1) {
-            // ToDo: Add the supplied item to the list.
+            // TODO: Add the supplied item to the list.
         } else {
             throw new IllegalStateException("An item with the same ID already exists.");
         }
@@ -84,7 +84,7 @@ public final class Catalog {
      * @throws NoSuchElementException if the ID does not match any Item
      */
     public Item fetch(String id) throws IllegalArgumentException, NoSuchElementException {
-        // ToDo: After the Catalog commit, replace the ID validation with calls to validateId(id).
+        // TODO: After the Catalog commit, replace the ID validation with calls to validateId(id).
         if((id == null) || (id.isBlank() == true)) {
             throw new IllegalArgumentException("Item ID cannot be null or blank.");
         }
@@ -92,7 +92,7 @@ public final class Catalog {
         int index = this.locateIndex(id);
 
         if(index != -1) {
-            return null; // ToDo: Return the item at the located index.
+            return null; // TODO: Return the item at the located index.
         } else {
             throw new NoSuchElementException("Item does not exist.");
         }
@@ -109,7 +109,7 @@ public final class Catalog {
      * @throws NoSuchElementException if the ID does not match any Item
      */
     public Item erase(String id) throws IllegalArgumentException, NoSuchElementException {
-        // ToDo: After the Catalog commit, replace the ID validation with calls to validateId(id).
+        // TODO: After the Catalog commit, replace the ID validation with calls to validateId(id).
         if((id == null) || (id.isBlank() == true)) {
             throw new IllegalArgumentException("Item ID cannot be null or blank.");
         }
@@ -117,7 +117,7 @@ public final class Catalog {
         int index = this.locateIndex(id);
 
         if(index != -1) {
-            return null; // ToDo: Remove and return the item at the located index.
+            return null; // TODO: Remove and return the item at the located index.
         } else {
             throw new NoSuchElementException("Item does not exist.");
         }
@@ -134,7 +134,7 @@ public final class Catalog {
         int total = 0;
 
         for(int i = 0; i < this.items.size(); i++) {
-            // ToDo: Add the current item's quantity to the total.
+            // TODO: Add the current item's quantity to the total.
         }
 
         return total;
@@ -142,7 +142,7 @@ public final class Catalog {
 
     /**
      * Locates the index of an Item in the Catalog's internal List using its ID.
-     * 
+     *
      * @param id the unique identifier of the Item to locate
      * @return the index if the Item is found, -1 otherwise
      */
@@ -150,7 +150,7 @@ public final class Catalog {
         String sanitizedId = id.trim().toUpperCase();
 
         for(int i = 0; i < this.items.size(); i++) {
-            // ToDo: Return the index if the item's sanitized ID matches.
+            // TODO: Return the index if the item's sanitized ID matches.
         }
 
         return -1;
@@ -163,7 +163,7 @@ public final class Catalog {
      * @throws IllegalArgumentException if ID is null or blank
      */
     private void validateId(String id) throws IllegalArgumentException {
-        // ToDo: After the Catalog commit, extract the ID validation from fetch() and erase() into this method.
+        // TODO: After the Catalog commit, extract the ID validation from fetch() and erase() into this method.
     }
 
 }

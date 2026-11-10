@@ -23,7 +23,7 @@ public final class ItemTest {
     /**
      * Executes the {@link Item} unit test suite, preventing further execution upon
      * encountering any failed assertion or unexpected exception.
-     * 
+     *
      * @throws AssertionError if any unit test assertion fails
      */
     public static void execute() throws AssertionError {
@@ -47,7 +47,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper
      * instantiation of Item objects with valid parameters.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a valid ID, name, and quantity
      * @expected an Item object is successfully initialized with the passed values
      * @throws AssertionError if any unit test assertion fails
@@ -63,7 +63,7 @@ public final class ItemTest {
         String actualId = item.getId();
         String actualName = item.getName();
         int actualQuantity = item.getQuantity();
-        
+
         // Assert.
         Test.doesEqual(expectedId, actualId);
         Test.doesEqual(expectedName, actualName);
@@ -73,7 +73,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper handling
      * of null ID values upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a null ID
      * @expected IllegalArgumentException is thrown
      * @throws AssertionError if any unit test assertion fails
@@ -94,7 +94,7 @@ public final class ItemTest {
      * <p>
      * As defined by {@link String#isBlank()}, a String is considered blank if it is empty or
      * contains only whitespace characters.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a blank ID
      * @expected IllegalArgumentException is thrown
      * @throws AssertionError if any unit test assertion fails
@@ -112,7 +112,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper handling
      * of null name values upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a null name
      * @expected IllegalArgumentException is thrown
      * @throws AssertionError if any unit test assertion fails
@@ -133,7 +133,7 @@ public final class ItemTest {
      * <p>
      * As defined by {@link String#isBlank()}, a String is considered blank if it is empty or
      * contains only whitespace characters.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a blank name
      * @expected IllegalArgumentException is thrown
      * @throws AssertionError if any unit test assertion fails
@@ -151,7 +151,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper handling
      * of negative quantity values upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a negative quantity
      * @expected IllegalArgumentException is thrown
      * @throws AssertionError if any unit test assertion fails
@@ -169,7 +169,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper conversion
      * of lowercase IDs to uppercase upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a lowercase ID
      * @expected the supplied ID is converted and stored in the Item object
      * @throws AssertionError if any unit test assertion fails
@@ -192,7 +192,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper sanitization
      * of IDs containing surrounding whitespace upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a whitespace-padded ID
      * @expected the supplied ID is trimmed and stored in the Item object
      * @throws AssertionError if any unit test assertion fails
@@ -215,7 +215,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#Item(String, String, int)} constructor to validate the proper sanitization
      * of names containing surrounding whitespace upon instantiation.
-     * 
+     *
      * @scenario Item(String, String, int) is invoked with a whitespace-padded name
      * @expected the supplied name is trimmed and stored in the Item object
      * @throws AssertionError if any unit test assertion fails
@@ -238,7 +238,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#adjustQuantity(int)} method to validate the proper increase in quantity
      * when applying positive adjustments.
-     * 
+     *
      * @scenario adjustQuantity(int) is invoked with a positive amount
      * @expected the Item's quantity is increased by the supplied amount
      * @throws AssertionError if any unit test assertion fails
@@ -263,7 +263,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#adjustQuantity(int)} method to validate the proper preservation of
      * quantity when applying zero adjustments.
-     * 
+     *
      * @scenario adjustQuantity(int) is invoked with an amount of zero
      * @expected the Item's quantity is unchanged
      * @throws AssertionError if any unit test assertion fails
@@ -288,7 +288,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#adjustQuantity(int)} method to validate the proper decrease in quantity
      * when applying negative adjustments not exceeding the quantity.
-     * 
+     *
      * @scenario adjustQuantity(int) is invoked with a non-exceeding negative amount
      * @expected the Item's quantity is decreased by the supplied amount
      * @throws AssertionError if any unit test assertion fails
@@ -313,7 +313,7 @@ public final class ItemTest {
     /**
      * Tests {@link Item#adjustQuantity(int)} method to validate the proper rejection of applying
      * negative adjustments exceeding the quantity.
-     * 
+     *
      * @scenario adjustQuantity(int) is invoked with an exceeding negative amount
      * @expected IllegalStateException is thrown
      * @throws AssertionError if any unit test assertion fails

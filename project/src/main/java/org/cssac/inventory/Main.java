@@ -6,7 +6,7 @@ import org.cssac.inventory.model.ItemTest;
 /**
  * Serves as the main entry point of Inventory Tracker system.
  * <p>
- * To ensure the system runs with proper functionality, all available unit tests are executed before
+ * To ensure the system runs with proper functionality, all enabled unit tests are executed before
  * launching the system; thus, any failed assertion prevents further execution.
  */
 public final class Main {
@@ -22,7 +22,7 @@ public final class Main {
 
     /**
      * Launches the Inventory Tracker system and verifies system behavior.
-     * 
+     *
      * @param args the command-line arguments passed to the program
      * @throws AssertionError if any unit test assertion fails
      */
@@ -38,7 +38,7 @@ public final class Main {
      */
     private static void runTests() throws AssertionError {
         CatalogTest.execute();
-        // ItemTest.execute(); // ToDo: Uncomment after the Catalog commit.
+        // ItemTest.execute(); // TODO: Uncomment after the Catalog commit.
     }
 
     /**
