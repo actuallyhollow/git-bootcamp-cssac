@@ -54,6 +54,23 @@
 2. **Hands-On Practice** - Implement features, fix bugs, and refactor code while recording meaningful changes with Git.
 3. **Our Goal** - Understand not just how to use Git commands, but why version control matters in software development.
 
+### 🚀 Preparation ###
+**Readiness Check** - After completing the [bootcamp setup][bootcamp-readme], verify these commands in your terminal:
+* `git --version` - Displays the installed Git version.
+* `java -version` - Displays the Java runtime version (17 or newer).
+* `javac -version` - Displays the Java compiler version (17 or newer).
+
+#### 📌 Clone the Bootcamp Repository ####
+**What is Cloning?** - Creating a local copy of an existing Git repository, including all its files and history.
+
+**Guided Setup** - Follow these steps. You don't need to understand the Git commands yet; we'll explain them later!
+1. **Choose a Save Location** - Open a terminal and navigate to where you want the materials (e.g., `cd ~/Desktop`).
+2. **Clone from GitHub** - Run `git clone https://github.com/actuallyhollow/git-bootcamp-cssac.git` to start cloning.
+3. **Open the Cloned Folder** - In `Visual Studio Code`, select `File > Open Folder...` and open `git-bootcamp-cssac`.
+4. **Verify the Repository** - Run `git status` in the cloned folder to confirm Git recognizes the repository.
+
+*(Note:This clone contains the official learning materials. Treat it as read-only, thus do **NOT** modify its files.)*
+
 ### 📖 Credits ###
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
 * **Bootcamp** - Organized by the [Computer Science Student Advisory Council (CSSAC)][cssac-url].
@@ -79,5 +96,6 @@
 [about-github-url]: https://docs.github.com/en/get-started/start-your-journey/what-is-github
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
+[bootcamp-readme]: ../README.md
 [content-license]: ../LICENSE
 [code-license]: ../LICENSE-CODE
