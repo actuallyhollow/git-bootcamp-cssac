@@ -135,6 +135,59 @@
 
 **⭐️ Key Takeaway** - You stay in control of history: a commit records only what was staged, not every edit in directory.
 
+## 📦 Your First Repository ##
+**From Theory to Practice** - Time to apply Git's workflow by creating your personal repository and committing changes.
+
+### 📌 Initialize Your Repository ###
+**What is `git init`?** - Initializing a brand-new Git repository inside a local directory rather than cloning one.
+
+**Guided Steps:**
+1. **Create a Project Directory** - Create a new empty directory named `inventory-tracker-java` on your `Desktop`.
+2. **Open the Project** - In `Visual Studio Code`, select `File > Open Folder...` and open `inventory-tracker-java`.
+3. **Initialize Repository** - Run `git init` in `inventory-tracker-java` to create the hidden `.git/` directory.
+
+**✏️ Learner's Note** - You can also open `Source Control` in `Visual Studio Code` and click `Initialize Repository`.
+
+### 📌 Bring In the Starter Files ###
+**Starter Setup** - Every repository needs configuration first; copy the pre-configured Java template to start.
+
+**Guided Steps:**
+1. **Open the Starter** - In a new `Visual Studio Code`, select `File > Open Folder...` and open `git-bootcamp-cssac`.
+2. **Copy All Contents** - Select and copy every file and folder inside `project/` into `inventory-tracker-java`.
+3. **Verify Hidden Files** - Confirm that `.gitignore`, `.gitattributes`, and `.vscode/` were copied over too.
+
+**✏️ Learner's Note** - Copy rather than move the files so `git-bootcamp-cssac` remains intact as your reference.
+
+### 📌 Track and Stage Changes ###
+**Preparing Your Snapshot** - Before committing, check which files changed and select what enters the Staging Area.
+
+**Essential Commands:**
+* `git status` - Lists untracked, modified, and staged files in your repository.
+* `git add <file>` - Stages changes in a single specific file for the next commit.
+* `git add .` - Stages all new and modified files across the current directory.
+
+**Guided Steps:**
+1. **Check Untracked Files** - Run `git status` to see the copied starter files listed under `Untracked files`.
+2. **Stage Starter Files** - Run `git add .` to move all copied files from the Working Directory into the Staging Area.
+3. **Confirm Staged State** - Run `git status` again to see them move under `Changes to be committed`.
+
+**✏️ Learner's Note** - Run `git status --ignored` anytime to verify that `.gitignore` is skipping excluded files.
+
+### 📌 Create Your First Commit ###
+**Recording a Snapshot** - Once your files are staged, save them permanently as a milestone in the Local Repository.
+
+**Essential Commands:**
+* `git commit` - Saves staged changes and opens your configured text editor to write a commit message.
+* `git commit -m "<message>"` - Saves staged changes immediately using an inline summary message (`-m` means message).
+
+**Guided Steps:**
+1. **Record the Initial Commit** - Run `git commit -m "chore(repo): initialize inventory tracker project"` to save.
+2. **Verify Clean Workspace** - Run `git status` to confirm Git reports `nothing to commit, working tree clean`.
+
+**Command Progression** - `git init` --> `git status` --> `git add <file>` --> `git commit -m "<message>"`
+
+**✏️ Learner's Note** - Single dashes (`-m`) mark short flags, while double dashes (`--ignored`) mark full-word flags.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -154,6 +207,10 @@
 **Git Docs:**
 * **Core Terminology** - [Git Glossary][git-glossary-url].
 * **Ignoring Files** - [gitignore][git-gitignore-url].
+* **Initializing Repositories** - [git-init][git-init-url].
+* **Checking Status** - [git-status][git-status-url].
+* **Staging Changes** - [git-add][git-add-url].
+* **Recording Snapshots** - [git-commit][git-commit-url].
 
 **GitHub Docs:**
 * **Platform Overview** - [What Is GitHub?][about-github-url].
@@ -171,6 +228,10 @@
 [recording-changes-url]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
 [git-glossary-url]: https://git-scm.com/docs/gitglossary
 [git-gitignore-url]: https://git-scm.com/docs/gitignore
+[git-init-url]: https://git-scm.com/docs/git-init
+[git-status-url]: https://git-scm.com/docs/git-status
+[git-add-url]: https://git-scm.com/docs/git-add
+[git-commit-url]: https://git-scm.com/docs/git-commit
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [bootcamp-readme]: ../README.md
