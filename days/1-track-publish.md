@@ -71,6 +71,65 @@
 
 *(Note:This clone contains the official learning materials. Treat it as read-only, thus do **NOT** modify its files.)*
 
+### 🧠 Git Fundamentals ###
+**The Big Picture** - Git does not record every edit automatically; instead, you choose what to include in each commit.
+
+#### 📌 Inside a Git Repository ####
+* **Working Tree (Project Files)** - The source code, documents, and other files that you open, create, or modify.
+* **Git Directory (`.git/`)** - A hidden directory where Git stores commit history and internal configuration.
+* **Commit History** - The sequence of saved snapshots inside `.git/` that records how the project evolved.
+
+**Key Takeaway** - Adding a `.git/` directory turns an ordinary directory into a git-tracked repository.
+
+*(Note: **Never** edit or delete files inside `.git/`; manually-doing so can corrupt your repository history.)*
+
+#### 📌 Git's Three Areas ####
+| Area | Location | Primary Role |
+| ------ | ------ | ------ |
+| **Working Directory (Working Tree)** | The project folder | Edit, create, and delete files for current work. |
+| **Staging Area (Index)** | Inside `.git/index` | Select and prepare specific changes for the next commit. |
+| **Local Repository** | Inside `.git/` | Save committed snapshots permanently as project history. |
+
+**Saving vs. Committing** - Saving updates the Working Directory; committing updates the Local Repository.
+**Why a Staging Area?** - It lets you split work into clean, focused commits instead of bundling every edit.
+
+**Area Transitions** - `[Working Directory] --select changes--> [Staging Area] --save commit--> [Local Repository]`
+
+#### 📌 Understanding File States ####
+**Two Categories**
+1. **Untracked** - A new file Git has not included in a commit or staged yet.
+2. **Tracked** - A file Git already knows about because it was staged or committed.
+
+**Lifecycle of a Tracked File**
+1. **Unmodified** - The working file matches the version stored in the last commit.
+2. **Modified** - Changes in the working file have not yet been staged.
+3. **Staged** - A specific version of the file is selected for the next commit.
+
+*(Note: A file can hold both staged changes and newer unstaged edits at the same time.)*
+
+**State Cycle** - `[Unmodified] --edit file--> [Modified] --select changes--> [Staged] --record commit--> [Unmodified]`
+
+#### 📌 Ignoring Files ####
+**Ignored Files (`.gitignore`)** - A configuration file listing patterns of files Git should intentionally skip.
+
+**Why Ignore Files?** - Excluding compiled outputs and editor files keeps history focused on real source code.
+
+**Examples of Frequently Ignored Files**
+* `*.class` - Compiled Java bytecode files.
+* `/bin/*` - Java build output directory.
+* `/.vscode/*` - Local Visual Studio Code workspace settings.
+
+#### 📌 The Basic Git Workflow ####
+**The Core Cycle** - Local development in Git follows a repeatable four-step loop:
+1. **Edit** - Create, update, or delete files in the working directory.
+2. **Review** - Inspect what changed and decide which edits belong together.
+3. **Stage** - Select the specific changes to include in the next commit.
+4. **Commit** - Record the staged snapshot permanently with a descriptive message.
+
+**Workflow Loop** - `[Edit] --> [Review] --> [Stage] --> [Commit] --> [Repeat]`
+
+**Key Takeaway** - You stay in control of history: a commit records only what was staged, not every edit in directory.
+
 ### 📖 Credits ###
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
 * **Bootcamp** - Organized by the [Computer Science Student Advisory Council (CSSAC)][cssac-url].
@@ -82,6 +141,13 @@
 **Pro Git**
 * **Version Control** - [About Version Control][version-control-url].
 * **Git Origins** - [A Short History of Git][git-history-url].
+* **Git Overview** - [What is Git?][what-is-git-url].
+* **Creating Repositories** - [Getting a Git Repository][getting-repo-url].
+* **Recording Changes** - [Recording Changes to the Repository][recording-changes-url].
+
+**Git Docs**
+* **Core Terminology** - [Git Glossary][git-glossary-url].
+* **Ignoring Files** - [gitignore][git-gitignore-url].
 
 **GitHub Docs**
 * **Platform Overview** - [What Is GitHub?][about-github-url].
@@ -94,6 +160,12 @@
 [version-control-url]: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
 [git-history-url]: https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git
 [about-github-url]: https://docs.github.com/en/get-started/start-your-journey/what-is-github
+[what-is-git-url]: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+[getting-repo-url]: https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository
+[recording-changes-url]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
+[git-glossary-url]: https://git-scm.com/docs/gitglossary
+[git-gitignore-url]: https://git-scm.com/docs/gitignore
+
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [bootcamp-readme]: ../README.md
