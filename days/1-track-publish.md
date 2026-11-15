@@ -188,6 +188,98 @@
 
 **✏️ Learner's Note** - Single dashes (`-m`) mark short flags, while double dashes (`--ignored`) mark full-word flags.
 
+## 💪 Guided Exercises ##
+**Real-World Habits** - Develop the Inventory Tracker step by step while practicing clean, meaningful commit history.
+
+### 📌 Writing Meaningful Commits ###
+**Atomic Commits** - Record one **self-contained** unit of work per commit so history stays clean and maintainable.
+
+**Conventional Commits (`type(scope): <title>`):**
+* **Type** - Categorizes the intent of the change (e.g., `feat`, `fix`, `docs`, `refactor`, `test`, or `chore`).
+* **Scope** - Names the affected module or area in parentheses (e.g., `model`, `readme`, or `repo`).
+* **Title** - Summarizes what the commit does in the **imperative mood** (e.g., `add Catalog search by ID operation`).
+
+**Common Commit Types:**
+| Type | Purpose | Example |
+| ----- | ----- | ----- |
+| `feat` | Adds a new feature or capability. | `feat(model): implement basic Catalog operations` |
+| `fix` | Resolves a bug or incorrect behavior. | `fix(model): correct Item's adjustQuantity() logic` |
+| `docs` | Updates documentation or README files. | `docs(readme): add developer credits to README` |
+| `refactor` | Restructures code without changing behavior. | `refactor(model): extract ID validation helper` |
+| `test` | Adds or updates test cases. | `test(model): add Catalog empty-list test cases` |
+| `chore` | Handles setup, configuration, or maintenance. | `chore(repo): initialize inventory tracker project` |
+
+**The 50/72 Rule:**
+* **50-Character Title** - Keep the `type(scope): title` line at or under 50 characters with no trailing period.
+* **Blank Line** - Separate the title from the optional body with one empty line.
+* **72-Character Body** - Wrap optional body lines at 72 characters using **imperative** bullets (`*` or `-`).
+
+**Example of a Multi-Line Commit:**
+
+`feat(model): add Catalog search by ID operation`
+
+* `Implement case-insensitive Item lookup and reject null or blank IDs.`
+* `Test valid, unknown, padded, blank, or null inputs in CatalogTest.`
+* `Supplement the added method and test cases with detailed Javadocs.`
+
+**⭐️ Key Takeaway** - Good commit messages explain **why** and **what** changed without making others dig through code.
+
+### 📌 Inspecting Changes & Source Control ###
+**GUI Workflow** - Review line `diffs` and commit changes using `Visual Studio Code` GUI before starting the exercises.
+
+**Essential Command:**
+* `git diff` - Shows unstaged line additions (`+`) and deletions (`-`) across tracked files in the terminal.
+
+**Using Visual Studio Code's Source Control Panel:**
+1. **Open Source Control** - Click the `Source Control` icon in `Visual Studio Code`, or press `Ctrl + Shift + G`.
+2. **View Side-by-Side Diff** - Click any file under `Changes*` to compare the previous version with your edits.
+3. **Stage Specific Files** - Hover over a file and click `+` (`Stage Changes`) to move it to `Staged Changes`.
+4. **Write Multi-Line Commits** - Enter `type(scope): title`, a blank line, and `*` bullets, then click `Commit`.
+
+**✏️ Learner's Note** - Check `git.inputValidation` in `Settings` (`Ctrl/Cmd + ,`) to enable 50/72 length warnings.
+
+### 📌 Inventory Tracker Exercises ###
+**Exercise 1: Complete the `Catalog` Feature:**
+1. **Implement Methods** - Complete `TODOs` of `record()`, `fetch()`, `erase()`, `countUnits()`, and `locateIndex()`.
+2. **Verify Tests** - Open `Main.java` and click `Run` above `main()` to confirm `CatalogTest.execute()` passes.
+3. **Inspect Diff** - Run `git diff` once in the terminal, then open `Source Control` to view it side by side.
+4. **Stage & Commit** - Stage `Catalog.java` with `+`, enter a `feat(model): ...` commit message, and click `Commit`.
+
+**Exercise 2: Fix the `Item` Quantity Adjustment Bug:**
+1. **Expose Failure** - In `Main.java`, uncomment `ItemTest.execute()` and rune `main()` to see failed call stack.
+2. **Resolve Bug** - In `Item.java`, update `adjustQuantity()` so it adds `amount` instead of subtracting it.
+3. **Verify Tests** - Run `Main.java` to confirm `CatalogTest.execute()` and `ItemTest.execute()` both pass.
+4. **Inspect Diff** - Open `Source Control` and click `Main.java` and `Item.java` to review both diffs.
+5. **Stage & Commit** - Stage both files with `+`, enter a `fix(model): ...` commit message, and click `Commit`.
+
+**Exercise 3: Refactor the `Catalog` ID Validation:**
+1. **Extract Helper** - Move the null/blank ID check from `fetch()` and `erase()` into `validateId()` helper.
+2. **Reuse Helper** - Call `validateId()` inside `fetch()` and `erase()` to replace the duplicated checks.
+3. **Verify Tests** - Run `Main.java` to confirm `CatalogTest.execute()` and `ItemTest.execute()` both pass.
+4. **Inspect Diff** - Open `Source Control` and click `Catalog.java` to confirm only the validation changed.
+5. **Stage & Commit** - Stage `Catalog.java` with `+`, enter a `refactor(model): ...` message, and click `Commit`.
+
+**Exercise 4: Document the Project Credits in `README`:**
+1. **Update Credits** - Uncomment `Development` and `[developer-url]`, replacing placeholders with your information.
+2. **Inspect the Diff** - Open `Source Control` and click `README.md` to verify only the credit lines changed.
+3. **Stage & Commit** - Stage `README.md` with `+`, enter a `docs(readme): ...` commit message, and click `Commit`.
+
+**✏️ Learner's Note** - Running `Main.main()` executes `Main.runTests()` first and stops on any `AssertionError`.
+
+### 📌 Reviewing Your History ###
+**Inspecting Project History** - Review your recorded commit timeline to verify each milestone is clear and atomic.
+
+**Essential Commands:**
+* `git log` - Displays the full commit history with commit hashes, authors, dates, and messages.
+* `git log --oneline` - Condenses each commit onto a single line showing its short hash and title.
+
+**Using Visual Studio Code's Source Control Panel:**
+1. **View Commit History** - Navigate to `Graph` inside the `Source Control` panel in`Visual Studio Code`.
+2. **Inspect a Snapshot** - Click any commit in the timeline to view its full commit message and modified files.
+3. **Verify Five Milestones** - Confirm your history shows the initial starter commit plus the four exercise commits.
+
+**⭐️ Key Takeaway** - A clean commit log reads like a changelog, showing how your project evolved step by step.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -203,6 +295,9 @@
 * **Git Overview** - [What is Git?][what-is-git-url].
 * **Creating Repositories** - [Getting a Git Repository][getting-repo-url].
 * **Recording Changes** - [Recording Changes to the Repository][recording-changes-url].
+* **Commit Guidelines** - [Contributing to a Project][contributing-project-url].
+* **Viewing History** - [Viewing the Commit History][viewing-history-url].
+* **VS Code Integration** - [Git in Visual Studio Code][git-vscode-url].
 
 **Git Docs:**
 * **Core Terminology** - [Git Glossary][git-glossary-url].
@@ -211,9 +306,15 @@
 * **Checking Status** - [git-status][git-status-url].
 * **Staging Changes** - [git-add][git-add-url].
 * **Recording Snapshots** - [git-commit][git-commit-url].
+* **Comparing Changes** - [git-diff][git-diff-url].
+* **Inspecting History** - [git-log][git-log-url].
 
 **GitHub Docs:**
 * **Platform Overview** - [What Is GitHub?][about-github-url].
+
+**Commit Standards & Guides:**
+* **Conventional Commits** - [Conventional Commits 1.0.0][conventional-commits-url].
+* **50/72 & Message Style** - [How to Write a Git Commit Message][commit-style-url].
 
 <!-- Web References -->
 [author-url]: https://github.com/actuallyhollow
@@ -232,6 +333,13 @@
 [git-status-url]: https://git-scm.com/docs/git-status
 [git-add-url]: https://git-scm.com/docs/git-add
 [git-commit-url]: https://git-scm.com/docs/git-commit
+[contributing-project-url]: https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project
+[conventional-commits-url]: https://www.conventionalcommits.org/en/v1.0.0/
+[commit-style-url]: https://cbea.ms/git-commit/
+[viewing-history-url]: https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History
+[git-vscode-url]: https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Git-in-Visual-Studio-Code
+[git-diff-url]: https://git-scm.com/docs/git-diff
+[git-log-url]: https://git-scm.com/docs/git-log
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [bootcamp-readme]: ../README.md
