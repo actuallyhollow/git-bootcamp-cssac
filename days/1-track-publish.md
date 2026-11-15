@@ -16,7 +16,7 @@
 
 **Without vs. With Version Control:**
 | Aspect | Without Version Control | With Version Control |
-|---|---|---|
+| ----- | ----- | ----- |
 | **Approach** | Keep multiple copies of the project manually. | Keep one working copy with recorded versions. |
 | **Example** | `inventory/`, `inventory-v2/`, `inventory-final/` | `inventory/` with versions recorded in Git. |
 | **History** | Hard to know which copy contains which changes. | Compare changes, pick a version, and switch to it. |
@@ -43,7 +43,7 @@
 
 **Git vs. GitHub:**
 | Aspect | Git | GitHub |
-|---|---|---|
+| ----- | ----- | ----- |
 | **Type** | A distributed version control system. | An online development and collaboration platform. |
 | **Environment** | Runs locally on your computer. | Provides online repository hosting and tools. |
 | **Primary Role** | Records and manages project history. | Helps developers share code and collaborate. |
