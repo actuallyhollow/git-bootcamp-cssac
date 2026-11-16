@@ -280,6 +280,63 @@
 
 **⭐️ Key Takeaway** - A clean commit log reads like a changelog, showing how your project evolved step by step.
 
+## ☁️ Publishing to GitHub ##
+**From Local to Cloud** - Now that Git tracks all our work locally, it is time to upload the repository to GitHub.
+
+### 📌 Understanding Remotes & Pushing ###
+**Remote Repositories** - A copy of a Git repository hosted on GitHub (usually named `origin`) for backup and sharing.
+
+**Essential Commands:**
+* `git remote add origin <url>` - Links your local repository to a remote GitHub repository URL.
+* `git push -u origin main` - Uploads local `main` commits to `origin` and remembers it as the default target.
+
+**When to Push vs. Keep Local:**
+* **Iterate Locally First** - Keep commits local while actively editing, since revising mistakes is easier locally.
+* **Push Tested Milestones** - Publish commits once changes are verified and ready to back up or share online.
+
+**⭐️ Key Takeaway** - Local commits are safe drafts; pushing publishes your verified milestones to GitHub.
+
+### 📌 Publish Your Repository ###
+**Privacy Requirement** - Publish your project as a **Private** repository using **either** the CLI or GUI method.
+
+**Option A: Publish via `Command Line` (CLI):**
+1. **Create Empty Repository** - On GitHub, create an empty **Private** repository named `inventory-tracker-java`.
+2. **Connect Remote** - Run `git remote add origin <url>` inside your local `inventory-tracker-java` directory.
+3. **Push Main Branch** - Run `git push -u origin main` to upload all five local commits to GitHub.
+
+**Option B (Preferred): Publish via `Visual Studio Code` (GUI):**
+1. **Open Source Control** - Open `Source Control` panel (`Ctrl + Shift + G`) and click the `Publish Branch` button.
+2. **Select Private Visibility** - Click `Publish to GitHub private repository` at the top prompt to upload.
+
+**✏️ Learner's Note** - Skip adding `README` or `.gitignore` on GitHub so the generated files do not cause conflicts.
+
+### 📌 Explore Your Remote Repository ###
+**Inspecting the Remote** - Open your GitHub repository in a browser to inspect its uploaded files and history.
+
+**Inside the `Code` Tab:**
+* **Project Files & Branch** - Confirm `src/`, `README.md`, `.gitignore`, and `.gitattributes` appear on `main`.
+* **Commit History** - Click `5 commits` above the file list to verify all five local commits arrived intact.
+* **Rendered `README.md`** - Scroll down to confirm your personalized `Development` credit links to your profile.
+* **`<> Code` & `About`** - Use `<> Code` to copy the repository URL for cloning, and `About` to add a summary.
+
+**Other Repository Tabs:**
+* **`Issues`** - Tracks bug reports, feature ideas, task lists, and ongoing work that needs attention.
+* **`Pull requests`** - Coordinates code reviews and merges proposed changes (covered on Day 3).
+* **`Discussions`** - Hosts community Q&A, announcements, and open conversations (when enabled in `Settings`).
+* **`Settings`** - Manages repository options, collaborator access, and `Private` or `Public` visibility.
+
+**✏️ Learner's Note** - Avoid uploading files directly on GitHub, leading to *pulls and conflicts* (covered on Day 3).
+
+### 📌 Verify on Your GitHub Profile ###
+**Portfolio Milestone** - Visit your GitHub profile (`github.com/<your-username>`) to see your project and activity.
+
+**Profile Checklist:**
+1. **Open Profile Page** - Click your avatar in the top-right corner of GitHub and select `Profile`.
+2. **Check Repositories** - Open `Repositories` to confirm `inventory-tracker-java` appears with a `Private` badge.
+3. **Inspect Contribution Graph** - Check your activity calendar to verify today's green contribution square appears.
+
+**✏️ Learner's Note** - If today's square is hidden, click `Contribution settings` and enable `Private contributions`.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -298,6 +355,7 @@
 * **Commit Guidelines** - [Contributing to a Project][contributing-project-url].
 * **Viewing History** - [Viewing the Commit History][viewing-history-url].
 * **VS Code Integration** - [Git in Visual Studio Code][git-vscode-url].
+* **Remote Repositories** - [Working with Remotes][working-remotes-url].
 
 **Git Docs:**
 * **Core Terminology** - [Git Glossary][git-glossary-url].
@@ -308,9 +366,14 @@
 * **Recording Snapshots** - [git-commit][git-commit-url].
 * **Comparing Changes** - [git-diff][git-diff-url].
 * **Inspecting History** - [git-log][git-log-url].
+* **Managing Remotes** - [git-remote][git-remote-url].
+* **Publishing Commits** - [git-push][git-push-url].
 
 **GitHub Docs:**
 * **Platform Overview** - [What Is GitHub?][about-github-url].
+* **Creating Repositories** - [Creating a new repository][new-repo-url].
+* **Repository Visibility** - [About repositories][about-repos-url].
+* **Profile & Contributions** - [Account and profile documentation][profile-docs-url].
 
 **Commit Standards & Guides:**
 * **Conventional Commits** - [Conventional Commits 1.0.0][conventional-commits-url].
@@ -340,6 +403,13 @@
 [git-vscode-url]: https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Git-in-Visual-Studio-Code
 [git-diff-url]: https://git-scm.com/docs/git-diff
 [git-log-url]: https://git-scm.com/docs/git-log
+[working-remotes-url]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
+[git-remote-url]: https://git-scm.com/docs/git-remote
+[git-push-url]: https://git-scm.com/docs/git-push
+[about-github-url]: https://docs.github.com/en/get-started/start-your-journey/what-is-github
+[new-repo-url]: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+[about-repos-url]: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+[profile-docs-url]: https://docs.github.com/en/account-and-profile
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [bootcamp-readme]: ../README.md
