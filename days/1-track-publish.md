@@ -337,6 +337,31 @@
 
 **✏️ Learner's Note** - If today's square is hidden, click `Contribution settings` and enable `Private contributions`.
 
+## ✏️ Summary ##
+**Foundational Takeaways:**
+* **Version Control** - Tracks changes systematically, enabling safe experimentation, recovery, and collaboration.
+* **Git vs. GitHub** - Git tracks project history locally inside `.git/`; GitHub hosts repositories online for sharing.
+* **Core Terminology** - A `Repository` stores files and `.git/`; `Commits` save snapshots; `History` orders them.
+* **Three Git Areas** - Edit in `Working Directory`, select changes in `Staging Area`, and save in `Local Repository`.
+* **File Lifecycle** - Files move from `Untracked` or `Modified` to `Staged`, then return to `Unmodified` on commit.
+- **Ignored Files (`.gitignore`)** - Excludes compiled files (e.g., `/bin/*`, `*.class`) and editor files from history.
+* **Basic Git Workflow** - Follow the repeatable local loop: `Edit --> Review --> Stage --> Commit --> Repeat`.
+* **Atomic Conventional Commits** - Record one self-contained unit of work per commit using `type(scope): <title>`.
+* **Local vs. Remote** - Iterate and verify locally first; push tested milestones to `origin` on GitHub.
+
+**Git CLI Commands vs. `Visual Studio Code` GUI Commands:**
+| Git CLI Command | `Visual Studio Code` GUI Command | Purpose |
+| ----- | ----- | ----- |
+| `git clone <url>` | `Source Control > Clone Repository` | Copies an existing remote repository onto your machine. |
+| `git init` | `Source Control > Initialize Repository` | Initializes a brand-new local repository with `.git/`. |
+| `git status` | `Source Control > Changes/Staged Changes` | Lists untracked, modified, and staged files. |
+| `git add <file>` | Hover file under `Changes`, click `+` | Stages specific file changes for the next commit. |
+| `git commit -m "..."` | Enter message in input box, click `Commit` | Saves staged changes as a permanent snapshot. |
+| `git diff` | Click any modified file under `Changes` | Displays unstaged line-by-line additions and deletions. |
+| `git log --oneline` | `Source Control > Graph` | Reviews recorded commit history in a compact timeline. |
+| `git remote add origin <url>` | Handled by `Publish Branch` | Links your local repository to a GitHub remote URL. |
+| `git push -u origin main` | `Source Control > Publish Branch` | Uploads local `main` commits to your GitHub remote. |
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
