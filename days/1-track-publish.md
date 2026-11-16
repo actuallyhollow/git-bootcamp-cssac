@@ -49,7 +49,7 @@
 | **Primary Role** | Records and manages project history. | Helps developers share code and collaborate. |
 | **Relationship** | Works independently of GitHub. | Uses Git as its underlying version control system. |
 
-**⭐️ Key Takeaway** - Git and GitHub are **NOT** the same. Git works locally, while GitHub enables online collaboration.
+**⭐️ Key Takeaway** - Git and GitHub are **NOT** the same. Git works locally; GitHub enables online collaboration.
 
 ### 📌 Our Learning Approach ###
 **Project-Based Learning:**
@@ -73,6 +73,10 @@
 2. **Clone from GitHub** - Run `git clone https://github.com/actuallyhollow/git-bootcamp-cssac.git` to start cloning.
 3. **Open the Cloned Folder** - In `Visual Studio Code`, select `File > Open Folder...` and open `git-bootcamp-cssac`.
 4. **Verify the Repository** - Run `git status` in the cloned folder to confirm Git recognizes the repository.
+
+**The Two-Repository Layout on `Desktop`:**
+* `git-bootcamp-cssac` - The official read-only repository to reference and copy `project/` files from.
+* `inventory-tracker-java` - Your personal local repository to paste `project/` files into and complete exercises.
 
 **✏️ Learner's Note** - Commands will be explained later; treat this clone as read-only and do **NOT** modify it.
 
@@ -98,7 +102,8 @@
 **Saving vs. Committing** - Saving updates the Working Directory; committing updates the Local Repository.
 **Why a Staging Area?** - It lets you split work into clean, focused commits instead of bundling every edit.
 
-**Area Transitions** - `[Working Directory] --select changes--> [Staging Area] --save commit--> [Local Repository]`
+**The Working File Flow Between Areas:**
+* `[Working Directory] --select changes--> [Staging Area] --save commit--> [Local Repository]`
 
 ### 📌 Understanding File States ###
 **Two Categories:**
@@ -110,7 +115,8 @@
 2. **Modified** - Changes in the working file have not yet been staged.
 3. **Staged** - A specific version of the file is selected for the next commit.
 
-**State Cycle** - `[Unmodified] --edit file--> [Modified] --select changes--> [Staged] --record commit--> [Unmodified]`
+**The File State Cycle:**
+* `[Unmodified] --edit file--> [Modified] --select changes--> [Staged] --record commit--> [Unmodified]`
 
 **✏️ Learner's Note** - A file can hold both staged changes and newer unstaged edits at the same time.
 
@@ -131,15 +137,23 @@
 3. **Stage** - Select the specific changes to include in the next commit.
 4. **Commit** - Record the staged snapshot permanently with a descriptive message.
 
-**Workflow Loop** - `[Edit] --> [Review] --> [Stage] --> [Commit] --> [Repeat]`
+**The Git Workflow Loop:**
+* `[Edit] --> [Review] --> [Stage] --> [Commit] --> [Repeat]`
 
-**⭐️ Key Takeaway** - You stay in control of history: a commit records only what was staged, not every edit in directory.
+**⭐️ Key Takeaway** - You stay in control of history: a commit records only what was staged, not every edit on disk.
 
 ## 📦 Your First Repository ##
 **From Theory to Practice** - Time to apply Git's workflow by creating your personal repository and committing changes.
 
 ### 📌 Initialize Your Repository ###
 **What is `git init`?** - Initializing a brand-new Git repository inside a local directory rather than cloning one.
+
+**Cloning vs. Initializing:**
+* `git clone <url>` - Copies an existing remote repository (creates `.git/` with history).
+* `git init` - Creates a brand-new empty repository (creates `.git/` with no history).
+
+**Git `init` in Action:**
+* `[inventory-tracker-java/...] --git init--> [inventory-tracker-java/.git/]`
 
 **Guided Steps:**
 1. **Create a Project Directory** - Create a new empty directory named `inventory-tracker-java` on your `Desktop`.
@@ -166,6 +180,9 @@
 * `git add <file>` - Stages changes in a single specific file for the next commit.
 * `git add .` - Stages all new and modified files across the current directory.
 
+**Git `add <file>` in Action:**
+* `[Working Directory: file] | [Staging Area: ...] --git add--> [Working Directory: file] | [Staging Area: file]`
+
 **Guided Steps:**
 1. **Check Untracked Files** - Run `git status` to see the copied starter files listed under `Untracked files`.
 2. **Stage Starter Files** - Run `git add .` to move all copied files from the Working Directory into the Staging Area.
@@ -180,9 +197,13 @@
 * `git commit` - Saves staged changes and opens your configured text editor to write a commit message.
 * `git commit -m "<message>"` - Saves staged changes immediately using an inline summary message (`-m` means message).
 
+**Git `commit -m "..."` in Action:**
+* `[Staging Area: file] | [Local Repository: ...] --git commit--> [Staging Area: file] | [Local Repository: file]`
+
 **Guided Steps:**
 1. **Record the Initial Commit** - Run `git commit -m "chore(repo): initialize inventory tracker project"` to save.
 2. **Verify Clean Workspace** - Run `git status` to confirm Git reports `nothing to commit, working tree clean`.
+3. **Safety Check** - If Git created `master` instead of `main`, run `git branch -M main` to rename it.
 
 **Command Progression** - `git init` --> `git status` --> `git add <file>` --> `git commit -m "<message>"`
 
@@ -232,7 +253,7 @@
 
 **Using Visual Studio Code's Source Control Panel:**
 1. **Open Source Control** - Click the `Source Control` icon in `Visual Studio Code`, or press `Ctrl + Shift + G`.
-2. **View Side-by-Side Diff** - Click any file under `Changes*` to compare the previous version with your edits.
+2. **View Side-by-Side Diff** - Click any file under `Changes` to compare the previous version with your edits.
 3. **Stage Specific Files** - Hover over a file and click `+` (`Stage Changes`) to move it to `Staged Changes`.
 4. **Write Multi-Line Commits** - Enter `type(scope): title`, a blank line, and `*` bullets, then click `Commit`.
 
@@ -246,7 +267,7 @@
 4. **Stage & Commit** - Stage `Catalog.java` with `+`, enter a `feat(model): ...` commit message, and click `Commit`.
 
 **Exercise 2: Fix the `Item` Quantity Adjustment Bug:**
-1. **Expose Failure** - In `Main.java`, uncomment `ItemTest.execute()` and rune `main()` to see failed call stack.
+1. **Expose Failure** - In `Main.java`, uncomment `ItemTest.execute()` and run `main()` to see the failed call stack.
 2. **Resolve Bug** - In `Item.java`, update `adjustQuantity()` so it adds `amount` instead of subtracting it.
 3. **Verify Tests** - Run `Main.java` to confirm `CatalogTest.execute()` and `ItemTest.execute()` both pass.
 4. **Inspect Diff** - Open `Source Control` and click `Main.java` and `Item.java` to review both diffs.
@@ -274,7 +295,7 @@
 * `git log --oneline` - Condenses each commit onto a single line showing its short hash and title.
 
 **Using Visual Studio Code's Source Control Panel:**
-1. **View Commit History** - Navigate to `Graph` inside the `Source Control` panel in`Visual Studio Code`.
+1. **View Commit History** - Navigate to `Graph` inside the `Source Control` panel in `Visual Studio Code`.
 2. **Inspect a Snapshot** - Click any commit in the timeline to view its full commit message and modified files.
 3. **Verify Five Milestones** - Confirm your history shows the initial starter commit plus the four exercise commits.
 
@@ -290,11 +311,17 @@
 * `git remote add origin <url>` - Links your local repository to a remote GitHub repository URL.
 * `git push -u origin main` - Uploads local `main` commits to `origin` and remembers it as the default target.
 
+**Git `push -u origin main` in Action:**
+* `[Local Repository: file] | [Remote Repository: ...] --git push--> [Local Repository: file] | Remote Repository: file`
+
 **When to Push vs. Keep Local:**
 * **Iterate Locally First** - Keep commits local while actively editing, since revising mistakes is easier locally.
 * **Push Tested Milestones** - Publish commits once changes are verified and ready to back up or share online.
 
 **⭐️ Key Takeaway** - Local commits are safe drafts; pushing publishes your verified milestones to GitHub.
+
+**Local-to-Remote Flow:**
+* `[Working Directory] --git add--> [Staging Area] --git commit--> [Local Repository] --git push--> [Remote Repository]`
 
 ### 📌 Publish Your Repository ###
 **Privacy Requirement** - Publish your project as a **Private** repository using **either** the CLI or GUI method.
@@ -303,6 +330,7 @@
 1. **Create Empty Repository** - On GitHub, create an empty **Private** repository named `inventory-tracker-java`.
 2. **Connect Remote** - Run `git remote add origin <url>` inside your local `inventory-tracker-java` directory.
 3. **Push Main Branch** - Run `git push -u origin main` to upload all five local commits to GitHub.
+4. **Authorization** - GitHub may open a browser sign-in prompt on your first push; follow it to authorize.
 
 **Option B (Preferred): Publish via `Visual Studio Code` (GUI):**
 1. **Open Source Control** - Open `Source Control` panel (`Ctrl + Shift + G`) and click the `Publish Branch` button.
@@ -344,7 +372,7 @@
 * **Core Terminology** - A `Repository` stores files and `.git/`; `Commits` save snapshots; `History` orders them.
 * **Three Git Areas** - Edit in `Working Directory`, select changes in `Staging Area`, and save in `Local Repository`.
 * **File Lifecycle** - Files move from `Untracked` or `Modified` to `Staged`, then return to `Unmodified` on commit.
-- **Ignored Files (`.gitignore`)** - Excludes compiled files (e.g., `/bin/*`, `*.class`) and editor files from history.
+* **Ignored Files (`.gitignore`)** - Excludes compiled files (e.g., `/bin/*`, `*.class`) and editor files from history.
 * **Basic Git Workflow** - Follow the repeatable local loop: `Edit --> Review --> Stage --> Commit --> Repeat`.
 * **Atomic Conventional Commits** - Record one self-contained unit of work per commit using `type(scope): <title>`.
 * **Local vs. Remote** - Iterate and verify locally first; push tested milestones to `origin` on GitHub.
@@ -431,7 +459,6 @@
 [working-remotes-url]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
 [git-remote-url]: https://git-scm.com/docs/git-remote
 [git-push-url]: https://git-scm.com/docs/git-push
-[about-github-url]: https://docs.github.com/en/get-started/start-your-journey/what-is-github
 [new-repo-url]: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
 [about-repos-url]: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
 [profile-docs-url]: https://docs.github.com/en/account-and-profile
