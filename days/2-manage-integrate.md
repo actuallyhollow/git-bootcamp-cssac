@@ -120,7 +120,7 @@
 * `git revert HEAD` - Safely undoes your latest commit by recording an inverse commit on top of the history.
 
 **Git revert HEAD in Action:**
-* `[ [C1] --> [C2 (bug)] ] --git revert HEAD--> [ [C1] --> [C2 (bug)] --> [C3 (Revert C2)] ]`
+* `[ [C1] <-- [C2 (bug)] ] --git revert HEAD--> [ [C1] <-- [C2 (bug)] <-- [C3 (Revert C2)] ]`
 
 **Guided Steps:**
 1. **Introduce a Bug** - Open `Catalog.java` and temporarily change `total +=` inside `countUnits()` to `total -=`.
@@ -164,6 +164,93 @@
 
 **⭐️ Key Takeaway** - Use `git restore` before committing, `git reset` for local work, and `git revert` once pushed.
 
+## 🌿 Branching & Merging ##
+**Isolated Workflows** - Build new features on short-lived branches for single tasks and merge them back once tested.
+
+### 📌 Understanding Branches ###
+**Parallel Timelines** - A branch is a lightweight, movable pointer to a commit, not a separate copy of your project.
+
+**How Git Branches Work:**
+* **Movable Commit Pointers** - Each branch stores a commit hash and advances forward automatically as you commit.
+* **The Default Branch** - Every new Git repository initializes with `main/` as its primary, stable integration branch.
+* **Active Branch Pointer** - `HEAD` points to your active branch name (e.g., `HEAD -> main/`) instead of a commit hash.
+* **Isolated Experimentation** - Feature branches keep incomplete edits off `main/` until all unit tests pass cleanly.
+
+**Branch Pointers in Action:**
+* `[C1] <-- [C2 (main/)] <-- [C3 (HEAD -> feat/)]`
+
+**⭐️ Key Takeaway** - Branches are lightweight pointers on a straight chain that only fork when **BOTH** add commits.
+
+### 📌 Creating & Switching Branches ###
+**Navigating Branches** - Create named branches for separate tasks and move `HEAD` between them as your work shifts.
+
+**Essential Commands:**
+* `git branch` - Lists all local branches in your repository and highlights the active branch with an asterisk (`*`).
+* `git branch <branch>` - Creates a new branch pointer at your current `HEAD` commit without switching branches.
+* `git switch <branch>` - Moves `HEAD` to an existing branch and updates Working Directory files to match that snapshot.
+* `git switch -c <branch>` - Creates a new branch at `HEAD` and immediately switches onto it (`-c` means create).
+
+**Common Branch Types (`<type>/<topic>`):**
+|Type|Purpose|Example|
+|---|---|---|
+|`feat`|Adds a new feature or capability.|`feat/dashboard-notices`|
+|`fix`|Resolves a bug or incorrect behavior.|`fix/quantity-adjustment`|
+|`docs`|Updates documentation or `README` files.|`docs/readme-credits`|
+|`refactor`|Restructures code without changing behavior.|`refactor/id-validation`|
+|`test`|Adds or updates test cases.|`test/dashboard-suite`|
+|`chore`|Handles setup, configuration, or maintenance.|`chore/project-setup`|
+
+**✏️ Learner's Note** - Click the branch name in `Visual Studio Code` bottom-left status bar to switch or create one.
+
+### 📌 Integrating Work with Merges ###
+**Combining Branch Work** - Merging combines completed commits from another branch into your currently active branch.
+
+**Essential Commands:**
+* `git merge <target>` - Combines the target branch's history into your current branch using Git's default strategy.
+* `git merge --no-ff <target>` - Forces a dedicated merge commit even when a linear fast-forward merge is possible.
+
+**Three Non-Conflicting Merge Strategies:**
+* **Fast-Forward Merge** - Slides the current branch to the target tip when current added zero commits since branching.
+* **Non-Fast-Forward Merge** - Joins target to current using a `--no-ff` merge commit when current added zero commits.
+* **Three-Way Merge** - Joins target to current with a merge commit when both branches added commits since branching.
+
+**Merge Types in Action:**
+* **Fast-Forward (`git merge feat/`):**
+  * **Before:** `[C1 (*main/)] <-- [C2 (feat/)]`
+  * **After:** `[C1] <-- [C2 (*main/, feat/)]`
+* **Non-Fast-Forward (`git merge --no-ff feat/`):**
+  * **Before:** `[C1 (*main/)] <-- [C2 (feat/)]`
+  * **After:** `[C1] <-- [C2 (feat/)] <-- [M1 (*main/)]`
+* **Three-Way Merge (`git merge feat/`):**
+  * **Before:** `[C1] <-- [C2 (*main/)] + [C3 (feat/)]`
+  * **After:** `[C1] <-- [C2] + [C3 (feat/)] <-- [M1 (*main/)]`
+
+**Merge Strategy Summary:**
+|Merge Type|When Git Uses It|Resulting Commit History|
+|---|---|---|
+|**Fast-Forward**|Current branch added zero commits since branching.|Slides current pointer forward; no merge commit.|
+|**Non-Fast-Forward**|Forced manually via `--no-ff` on linear paths.|Creates a merge commit preserving branch history.|
+|**Three-Way Merge**|Both branches added separate commits since split.|Combines both timelines into one merge commit.|
+
+**⭐️ Key Takeaway** - `git merge` moves **ONLY** the active branch, so switch to the receiving `main/` branch first.
+
+### 📌 Cleaning Up Merged Branches ###
+**Tidying Completed Work** - Delete short-lived, local feature branches after merging to keep your branch list clean.
+
+**Essential Commands:**
+* `git branch -d <target>` - Safely deletes a local branch only after its commits are fully merged (`-d` means delete).
+* `git branch -D <target>` - Force-deletes a local branch immediately even when it still holds unmerged commits.
+
+**Post-Merge Maintenance:**
+* **Commits Stay Preserved** - Deleting a merged branch removes only its pointer; every merged commit stays in `main/`.
+* **Built-In Safety Guard** - Using lowercase `-d` prevents accidental work loss if a branch has unmerged commits.
+* **Visualizing Merge Trees** - Run `git log --oneline --graph` to view `--no-ff` loops and three-way merge diamonds.
+
+**Branch Lifecycle Loop:**
+* `[*main/] --git switch -c--> [*feat/] --git merge--> [*main/, feat/] --git branch -d--> [*main/]`
+
+**✏️ Learner's Note** - Git refuses to delete your current branch; switch back to `main/` first before `git branch -d`.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -176,6 +263,9 @@
 **Pro Git:**
 * **Remote Repositories** - [Working with Remotes][working-remotes-url].
 * **Undoing Changes** - [Undoing Things][undoing-things-url].
+* **Branching Model** - [Branches in a Nutshell][branches-nutshell-url].
+* **Branching & Merging** - [Basic Branching and Merging][basic-branching-merging-url].
+* **Branch Management** - [Branch Management][branch-management-url].w
 
 **Git Docs:**
 * **Pulling Changes** - [git-pull][git-pull-url].
@@ -183,6 +273,9 @@
 * **Restoring Files** - [git-restore][git-restore-url].
 * **Reverting Commits** - [git-revert][git-revert-url].
 * **Resetting History** - [git-reset][git-reset-url].
+* **Managing Branches** - [git-branch][git-branch-url].
+* **Switching Branches** - [git-switch][git-switch-url].
+* **Merging Branches** - [git-merge][git-merge-url].
 
 <!-- Web References -->
 [author-url]: https://github.com/actuallyhollow
@@ -196,6 +289,12 @@
 [git-restore-url]: https://git-scm.com/docs/git-restore
 [git-revert-url]: https://git-scm.com/docs/git-revert
 [git-reset-url]: https://git-scm.com/docs/git-reset
+[branches-nutshell-url]: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+[basic-branching-merging-url]: https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
+[branch-management-url]: https://git-scm.com/book/en/v2/Git-Branching-Branch-Management
+[git-branch-url]: https://git-scm.com/docs/git-branch
+[git-switch-url]: https://git-scm.com/docs/git-switch
+[git-merge-url]: https://git-scm.com/docs/git-merge
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [content-license]: ../LICENSE
