@@ -74,6 +74,96 @@
 
 **✏️ Learner's Note** - Keep this baseline commit local for now; you will push your completed Day 2 work later.
 
+## 🔍 Inspecting History & Undoing Changes ##
+**Your Safety Net** - Mistakes happen in every project; Git lets you trace what changed and undo errors cleanly.
+
+### 📌 Inspecting Commit History ###
+**Navigating Project Snapshots** - Every commit gets a unique `hash` ID, while `HEAD` points to the latest commit.
+
+**Essential Commands:**
+* `git log --oneline` - Condenses the repository's commit history to one line per commit with short hashes and titles.
+* `git log --oneline --graph` - Visualizes the commit history as a tree structure alongside compact one-line entries.
+* `git show <hash>` - Displays a specific commit's author metadata, commit message, and exact line-by-line file diff.
+
+**Guided Steps:**
+1. **View History Graph** - Run `git log --oneline --graph` to inspect the full commit tree with `HEAD` at the top.
+2. **Locate Refactor Commit** - Copy the short commit hash of the Day 1 `refactor(model)` commit from the output.
+3. **Inspect Commit Diff** - Run `git show <hash>` to review the `validateId()` changes in `Catalog.java`.
+4. **Inspect in Visual Studio Code** - Open `Source Control > Graph` and click any commit to inspect its diff.
+
+**⭐️ Key Takeaway** - `HEAD` points to your latest commit, while commit hashes let you inspect any past snapshot.
+
+### 📌 Discarding & Unstaging Changes ###
+**Undoing Uncommitted Changes** - Discard Working Directory changes or move staged files out of the Staging Area.
+
+**Essential Commands:**
+* `git restore <file>` - Discards unstaged Working Directory edits, reverting the file to match the `HEAD`.
+* `git restore --staged <file>` - Moves a staged file back to the Working Directory while preserving the edits.
+
+**Git restore in Action:**
+* `[Modified] --git restore <file>--> [Unmodified]`
+* `[Staged] --git restore --staged <file>--> [Modified]`
+
+**Guided Steps:**
+1. **Simulate Edits** - Add a temporary comment inside `Item.java` and a temporary note at the end of `README.md`.
+2. **Stage One File** - Run `git add README.md`, then run `git status` to inspect both staged and unstaged changes.
+3. **Unstage Files** - Run `git restore --staged README.md` to unstage and return `README.md` to the Working Directory.
+4. **Discard Both Edits** - Run `git restore Item.java README.md` and verify `Source Control` panel is clean again.
+
+**✏️ Learner's Note** - `git restore <file>` (`Source Control > Discard Changes`) permanently deletes unstaged edits.
+
+### 📌 Reverting Committed Changes ###
+**Safe History Undo** - Undo any past commit without rewriting history by appending a brand-new inverse commit.
+
+**Essential Commands:**
+* `git revert <hash>` - Records a new inverse commit that reverses all changes introduced by the specified commit.
+* `git revert HEAD` - Safely undoes your latest commit by recording an inverse commit on top of the history.
+
+**Git revert HEAD in Action:**
+* `[ [C1] --> [C2 (bug)] ] --git revert HEAD--> [ [C1] --> [C2 (bug)] --> [C3 (Revert C2)] ]`
+
+**Guided Steps:**
+1. **Introduce a Bug** - Open `Catalog.java` and temporarily change `total +=` inside `countUnits()` to `total -=`.
+2. **Commit Broken Code** - Stage `Catalog.java` changes and commit with `fix(model): adjust unit total calculation`.
+3. **Observe Test Failure** - Run `Main.java` to confirm `CatalogTest.execute()` fails on the broken calculation.
+4. **Revert Bad Commit** - Run `git revert HEAD --no-edit` to append a new inverse with the default commit message.
+5. **Verify Recovery** - Run `Main.java` to confirm all tests pass and `git log --oneline` shows the revert commit.
+
+**⭐️ Key Takeaway** - `git revert` preserves existing history by adding a new commit, making it safe for pushed work.
+
+### 📌 Resetting Local Commits ###
+**Rewriting Unpushed History** - Move `HEAD` backward to undo recent local commits before pushing them to GitHub.
+
+**Essential Commands:**
+* `git reset --soft HEAD~1` - Moves `HEAD` back by one commit while preserving all your edits in the Staging Area.
+* `git reset --hard HEAD~1` - Moves `HEAD` back by one commit and permanently discards all staged and working edits.
+
+**Reset Modes:**
+* **Soft Reset (`--soft`)** - Undoes the target commit while keeping your changes staged inside the Staging Area.
+* **Hard Reset (`--hard`)** - Undoes the target commit and permanently deletes all staged and working edits.
+
+**Guided Steps:**
+1. **Make Local Commit** - Add a temporary note to `README.md`, stage it, and commit with `docs(readme): test reset`.
+2. **Soft Reset Commit** - Run `git reset --soft HEAD~1`, then run `git status` to confirm your note stays staged.
+3. **Hard Reset Commit** - Recommit with `docs(readme): test reset`, then run `git reset --hard HEAD~1` to wipe it.
+4. **Verify Clean State** - Run `git log --oneline` to confirm the test commit is gone and `HEAD` is on the revert.
+
+**✏️ Learner's Note** - Never run `git reset --hard` on commits already pushed to GitHub; use `git revert` instead.
+
+### 📌 Choosing the Right Undo Command ###
+**Matching Tool to State** - Choose the right undo command based on whether edits are uncommitted, local, or pushed.
+
+**Undo Decision Table:**
+|Scenario|Command|History Impact|
+|---|---|---|
+|Discard unstaged Working Directory edits|`git restore <file>`|No commit change; resets working file to match `HEAD`.|
+|Unstage files back to Working Directory|`git restore --staged <file>`|No commit change; keeps edits in working tree.|
+|Undo an unpushed commit and keep edits|`git reset --soft HEAD~1`|Moves `HEAD` back; leaves changes in Staging Area.|
+|Discard an unpushed commit completely|`git reset --hard HEAD~1`|Moves `HEAD` back; deletes staged and working edits.|
+|Safely undo any commit pushed to GitHub|`git revert <hash>`|Preserves existing history; records a new inverse commit.|
+
+**⭐️ Key Takeaway** - Use `git restore` before committing, `git reset` for local work, and `git revert` once pushed.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -85,9 +175,14 @@
 ### 📌 Supplementary Reading ###
 **Pro Git:**
 * **Remote Repositories** - [Working with Remotes][working-remotes-url].
+* **Undoing Changes** - [Undoing Things][undoing-things-url].
 
 **Git Docs:**
 * **Pulling Changes** - [git-pull][git-pull-url].
+* **Inspecting Commits** - [git-show][git-show-url].
+* **Restoring Files** - [git-restore][git-restore-url].
+* **Reverting Commits** - [git-revert][git-revert-url].
+* **Resetting History** - [git-reset][git-reset-url].
 
 <!-- Web References -->
 [author-url]: https://github.com/actuallyhollow
@@ -96,6 +191,11 @@
 [gitdocs-url]: https://git-scm.com/docs
 [working-remotes-url]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
 [git-pull-url]: https://git-scm.com/docs/git-pull
+[undoing-things-url]: https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
+[git-show-url]: https://git-scm.com/docs/git-show
+[git-restore-url]: https://git-scm.com/docs/git-restore
+[git-revert-url]: https://git-scm.com/docs/git-revert
+[git-reset-url]: https://git-scm.com/docs/git-reset
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [content-license]: ../LICENSE
