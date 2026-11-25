@@ -310,6 +310,34 @@
 
 **✏️ Learner's Note** - We ran `git push -u origin main` once, so `git push` is enough unless changing target branches.
 
+## ✏️ Summary ##
+**Foundational Takeaways:**
+* **Commit Hashes & `HEAD`** - Every commit has a unique hash ID; `HEAD` points to your active branch or commit.
+* **History Inspection** - Use commit logs, visual graphs, and diffs to trace changes and verify past snapshots.
+* **Restoring Edits** - Discard unwanted Working Directory edits or unstage files without losing your local work.
+* **Reverting vs. Resetting** - Use `git revert` to safely undo pushed commits, and `git reset` for local commits.
+* **Branches as Pointers** - A branch is a lightweight movable pointer to a commit, isolating work off `main/`.
+* **Branch Lifecycle** - Create an isolated branch, commit tested changes, merge into `main/`, and delete the branch.
+* **Merge Strategies** - Combine branches via linear fast-forwards, explicit `--no-ff` commits, or three-way merges.
+* **Safe Branch Cleanup** - Deleting a merged branch with `-d` removes only its pointer while keeping all commits.
+
+**Git CLI Commands vs. `Visual Studio Code` GUI Commands:**
+|Git CLI Command|`Visual Studio Code` GUI Command|Purpose|
+|---|---|---|
+|`git pull`|`Source Control > ... > Pull`|Fetches and integrates new commits from your remote repository on GitHub.|
+|`git log --oneline --graph`|`Source Control > Graph`|Visualizes commit history, branch pointers, and merge shapes.|
+|`git show <hash>`|`Click any commit in Graph`|Displays a specific commit's metadata, message, and line-by-line diff.|
+|`git restore <file>`|`Source Control > Discard Changes`|Discards unstaged Working Directory edits to match `HEAD`.|
+|`git restore --staged <file>`|`Click - on staged file`|Unstages a file back to the Working Directory keeping edits.|
+|`git revert <hash>`|`Handled via terminal CLI`|Appends a new inverse commit that safely undoes a specified commit.|
+|`git reset --soft / --hard`|`Handled via terminal CLI`|Moves `HEAD` backward to undo recent unpushed local commits.|
+|`git branch`|`Click branch in status bar`|Lists all local branches in your repository and highlights the active one.|
+|`git switch <branch>`|`Status bar > select branch`|Moves `HEAD` and Working Directory files to an existing branch.|
+|`git switch -c <branch>`|`Status bar > + Create new branch...`|Creates a new branch at `HEAD` and switches onto it.|
+|`git merge <target>`|`Source Control > Branch > Merge...`|Integrates target branch commits into the active branch.|
+|`git merge --no-ff <target>`|`Handled via terminal CLI`|Forces a merge commit even on a linear feature branch path.|
+|`git branch -d <target>`|`Source Control > Branch > Delete Branch...`|Safely deletes a merged local branch pointer.|
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
