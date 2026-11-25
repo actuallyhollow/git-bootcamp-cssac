@@ -206,8 +206,8 @@
 **Combining Branch Work** - Merging combines completed commits from another branch into your currently active branch.
 
 **Essential Commands:**
-* `git merge <target>` - Combines the target branch's history into your current branch using Git's default strategy.
-* `git merge --no-ff <target>` - Forces a dedicated merge commit even when a linear fast-forward merge is possible.
+* `git merge <target>` - Combines the target branch into your current branch using fast-forward or three-way merge.
+* `git merge --no-ff <target> -m "..."` - Forces a dedicated merge commit even when a fast-forward merge is possible.
 
 **Three Non-Conflicting Merge Strategies:**
 * **Fast-Forward Merge** - Slides the current branch to the target tip when current added zero commits since branching.
@@ -278,7 +278,7 @@
 2. **Implement Item Guards** - In `Dashboard.java`, complete the `displayItem()` and `displayItems()` TODOs.
 3. **Enable & Run Tests** - In `Main.java`, uncomment `DashboardTest.executeItems()` and run `main()` to verify tests.
 4. **Inspect & Commit** - Review diffs in `Source Control`, stage both files, and commit with `feat(view): ...`.
-5. **Merge & Clean Up** - Switch to `main/`, force a `--no-ff` merge of `feat/dashboard-items`, and delete it.
+5. **Merge & Clean Up** - Switch to `main/`, run `git merge --no-ff feat/dashboard-items -m "..."`, and delete it.
 
 **Exercise 3: Complete the `Dashboard` Input Guard (Three-Way Merge):**
 1. **Create Feature Branch** - Create and switch to `feat/dashboard-input` from `main/` using the GUI or terminal.
@@ -326,16 +326,16 @@
 |---|---|---|
 |`git pull`|`Source Control > ... > Pull`|Fetches and integrates new commits from your remote repository on GitHub.|
 |`git log --oneline --graph`|`Source Control > Graph`|Visualizes commit history, branch pointers, and merge shapes.|
-|`git show <hash>`|`Click any commit in Graph`|Displays a specific commit's metadata, message, and line-by-line diff.|
+|`git show <hash>`|Click any commit in Graph|Displays a specific commit's metadata, message, and line-by-line diff.|
 |`git restore <file>`|`Source Control > Discard Changes`|Discards unstaged Working Directory edits to match `HEAD`.|
-|`git restore --staged <file>`|`Click - on staged file`|Unstages a file back to the Working Directory keeping edits.|
-|`git revert <hash>`|`Handled via terminal CLI`|Appends a new inverse commit that safely undoes a specified commit.|
-|`git reset --soft / --hard`|`Handled via terminal CLI`|Moves `HEAD` backward to undo recent unpushed local commits.|
-|`git branch`|`Click branch in status bar`|Lists all local branches in your repository and highlights the active one.|
+|`git restore --staged <file>`|Click `-` on staged file|Unstages a file back to the Working Directory keeping edits.|
+|`git revert <hash>`|Handled via `terminal CLI`|Appends a new inverse commit that safely undoes a specified commit.|
+|`git reset --soft / --hard`|Handled via `terminal CLI`|Moves `HEAD` backward to undo recent unpushed local commits.|
+|`git branch`|Click `branch` in status bar|Lists all local branches in your repository and highlights the active one.|
 |`git switch <branch>`|`Status bar > select branch`|Moves `HEAD` and Working Directory files to an existing branch.|
 |`git switch -c <branch>`|`Status bar > + Create new branch...`|Creates a new branch at `HEAD` and switches onto it.|
 |`git merge <target>`|`Source Control > Branch > Merge...`|Integrates target branch commits into the active branch.|
-|`git merge --no-ff <target>`|`Handled via terminal CLI`|Forces a merge commit even on a linear feature branch path.|
+|`git merge --no-ff <target> -m "..."`|Handled via `terminal CLI`|Forces a merge commit using a custom inline message.|
 |`git branch -d <target>`|`Source Control > Branch > Delete Branch...`|Safely deletes a merged local branch pointer.|
 
 ## 📖 Credits ##
