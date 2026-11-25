@@ -244,12 +244,71 @@
 **Post-Merge Maintenance:**
 * **Commits Stay Preserved** - Deleting a merged branch removes only its pointer; every merged commit stays in `main/`.
 * **Built-In Safety Guard** - Using lowercase `-d` prevents accidental work loss if a branch has unmerged commits.
-* **Visualizing Merge Trees** - Run `git log --oneline --graph` to view `--no-ff` loops and three-way merge diamonds.
+* **Visualizing Merge Trees** - Run `git log --oneline --graph` to see where branches split and rejoined in history.
 
 **Branch Lifecycle Loop:**
 * `[*main/] --git switch -c--> [*feat/] --git merge--> [*main/, feat/] --git branch -d--> [*main/]`
 
 **✏️ Learner's Note** - Git refuses to delete your current branch; switch back to `main/` first before `git branch -d`.
+
+## 💪 Guided Exercises ##
+**Branching in Practice** - Build Inventory Tracker view features across isolated branches, merge them, and clean up.
+
+### 📌 Managing Branches in Source Control ###
+**GUI Branch Workflow** - `Visual Studio Code` provides a GUI workflow for branching you can use before the exercises.
+
+**Using Visual Studio Code's Branch Controls:**
+1. **Create & Switch** - Click the branch name in the bottom-left status bar and select `+ Create new branch...`.
+2. **Switch Branches** - Click the bottom-left branch indicator and pick any existing branch from the dropdown.
+3. **Merge a Branch** - In `Source Control` (`Ctrl + Shift + G`), click `...` and select `Branch > Merge...` to merge.
+4. **Delete a Branch** - In `Source Control`, click `...` and select `Branch > Delete Branch...` after merging.
+
+**✏️ Learner's Note** - `Branch > Merge...` runs a default merge; use the terminal to run `git merge --no-ff` instead.
+
+### 📌 Inventory Tracker Exercises ###
+**Exercise 1: Complete the `Dashboard` Notice Guards (Fast-Forward Merge):**
+1. **Create Feature Branch** - Create and switch to `feat/dashboard-notices` from `main/` using the GUI or terminal.
+2. **Implement Notice Guards** - Complete `displayConfirmation()`, `displayError()`, and `displayUnits()` TODOs.
+3. **Enable & Run Tests** - In `Main.java`, uncomment `DashboardTest.executeNotices()` and run `main()` to check tests.
+4. **Inspect & Commit** - Review diffs in `Source Control`, stage both files, and commit with `feat(view): ...`.
+5. **Merge & Clean Up** - Switch back to `main/`, merge `feat/dashboard-notices`, and delete the merged branch.
+
+**Exercise 2: Complete the `Dashboard` Item Guards (Non-Fast-Forward Merge):**
+1. **Create Feature Branch** - Create and switch to `feat/dashboard-items` from `main/` using the GUI or terminal.
+2. **Implement Item Guards** - In `Dashboard.java`, complete the `displayItem()` and `displayItems()` TODOs.
+3. **Enable & Run Tests** - In `Main.java`, uncomment `DashboardTest.executeItems()` and run `main()` to verify tests.
+4. **Inspect & Commit** - Review diffs in `Source Control`, stage both files, and commit with `feat(view): ...`.
+5. **Merge & Clean Up** - Switch to `main/`, force a `--no-ff` merge of `feat/dashboard-items`, and delete it.
+
+**Exercise 3: Complete the `Dashboard` Input Guard (Three-Way Merge):**
+1. **Create Feature Branch** - Create and switch to `feat/dashboard-input` from `main/` using the GUI or terminal.
+2. **Implement Input Guard** - Complete the `readInput()` TODO in `Dashboard.java` before printing any prompt.
+3. **Run Full Suite & Commit** - Use only `DashboardTest.execute()`, run `Main.main()`, and commit `feat(view): ...`.
+4. **Diverge on `main/`** - Switch to `main/`, update `displayBanner()` dashes to `=`, and commit `style(view): ...`.
+5. **Merge & Clean Up** - Merge `feat/dashboard-input` into `main/`, verify `Main.main()`, and delete the branch.
+
+**✏️ Learner's Note** - Run `Main.main()` before every commit and delete each merged branch right after merging.
+
+### 📌 Reviewing the Branch Graph ###
+**Visualizing Merge Patterns** - Inspect how all three merge strategies appear in your repository's commit graph.
+
+**Guided Steps:**
+1. **View Terminal Graphs** - Run `git log --oneline --graph` to inspect commit hashes, pointers, and merge joins.
+2. **View GUI Graphs** - In `Visual Studio Code`, navigate to `Source Control > Graph` to inspect the visual tree.
+3. **Spot Three Merge Shapes** - Identify the linear fast-forward, the `--no-ff` loop, and the three-way diamond.
+4. **Confirm Clean Branches** - Run `git branch` to verify only `main/` remains after deleting all feature branches.
+
+**⭐️ Key Takeaway** - Visual commit graphs reveal when features branched off `main/` and how each merged back into it.
+
+### 📌 Pushing Day 2 Updates to GitHub ###
+**Publishing Milestones** - Upload your completed `Dashboard` commits and merge history to your GitHub repository.
+
+**Guided Steps:**
+1. **Verify Active Branch** - Run `git status` or check `Source Control` to confirm `main/` has a clean working tree.
+2. **Push Local History** - Run `git push` or navigate to `Source Control > Sync Changes` to upload commits to GitHub.
+3. **Confirm on GitHub** - Open your GitHub repository on `main/` to verify your updated files and merge history.
+
+**✏️ Learner's Note** - We ran `git push -u origin main` once, so `git push` is enough unless changing target branches.
 
 ## 📖 Credits ##
 **Attribution & Licensing:**
@@ -265,7 +324,8 @@
 * **Undoing Changes** - [Undoing Things][undoing-things-url].
 * **Branching Model** - [Branches in a Nutshell][branches-nutshell-url].
 * **Branching & Merging** - [Basic Branching and Merging][basic-branching-merging-url].
-* **Branch Management** - [Branch Management][branch-management-url].w
+* **Branch Management** - [Branch Management][branch-management-url].
+* **Branching Workflows** - [Branching Workflows][branching-workflows-url].
 
 **Git Docs:**
 * **Pulling Changes** - [git-pull][git-pull-url].
@@ -295,6 +355,7 @@
 [git-branch-url]: https://git-scm.com/docs/git-branch
 [git-switch-url]: https://git-scm.com/docs/git-switch
 [git-merge-url]: https://git-scm.com/docs/git-merge
+[branching-workflows-url]: https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [content-license]: ../LICENSE
