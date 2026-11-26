@@ -84,7 +84,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 <!-- File References -->
 [cssac-banner]: ./assets/0-cssac-banner.jpeg
 [day-1]: ./days/1-track-publish.md
-[day-1]: ./days/2-manage-integrate.md
+[day-2]: ./days/2-manage-integrate.md
 [project-readme]: ./project/README.md
 [content-license]: ./LICENSE
 [code-license]: ./LICENSE-CODE
