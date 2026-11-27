@@ -138,6 +138,62 @@
 
 **✏️ Learner's Note** - Switch back to `main/` before running `git pull` so `origin/main` merges into the right branch.
 
+## ⚡️ Resolving Merge Conflicts ##
+**Handling Diverged Edits** - Conflicts occur when branches edit the same lines, requiring manual resolution first.
+
+### 📌 Why Merge Conflicts Happen ###
+**Overlapping Hunks** - When diverged branches edit the same hunk (a contiguous block of lines), Git pauses merging.
+
+**How Conflicts Occur:**
+* **Diverged Branches** - Two branches split from a common base commit and each records its own separate commits.
+* **Auto-Merged Edits** - Git's three-way merge auto-combines changes in different files or separated line blocks.
+* **Colliding Hunks** - When both branches modify the same or directly adjacent lines, Git cannot auto-merge them.
+* **Paused Merge State** - Git flags `Unmerged paths` in `git status` and writes conflict markers into those files.
+
+**Conflict Trigger in Action:**
+* `[C0] <-- [C1 (main/: line 10 = A)] + [C2 (feat/: line 10 = B)] --git merge--> [Conflict]`
+
+**⭐️ Key Takeaway** - A merge conflict is not a bug or error; Git simply pauses to ask what code to keep or combine.
+
+### 📌 Reading Conflict Markers ###
+**Anatomy of a Conflict** - Git inserts three marker lines inside conflicted files to show both versions.
+
+**Example of a Conflict Block:**
+```java
+<<<<<<< HEAD
+TrackerTest.execute();
+=======
+TrackerTest.executeActions();
+>>>>>>> main
+```
+
+**Understanding Each Marker:**
+* `<<<<<<< HEAD` - Marks the start of your **Current Change** on the active branch (`HEAD`).
+* `=======` - Separates your current branch's version above from the incoming branch's version below.
+* `>>>>>>> <branch>` - Marks the end of the **Incoming Change** arriving from the merged branch.
+
+**✏️ Learner's Note** - Always delete all three marker lines (`<<<<<<<`, `=======`, `>>>>>>>`) before committing.
+
+### 📌 Resolving & Aborting Conflicts ###
+**Choosing the Final Code** - Combine or select the right changes in your editor, stage the file, and commit.
+
+**Built-In Resolution Actions (`Visual Studio Code`):**
+|Action|Effect|
+|---|---|
+|**Accept Current Change**|Keeps only your active branch (`HEAD`) code above `=======` and auto-removes markers.|
+|**Accept Incoming Change**|Keeps only the merged branch's code below `=======` and auto-removes markers.|
+|**Accept Both Changes**|Keeps both code blocks in order and deletes all three conflict markers.|
+|**Compare Changes**|Opens a side-by-side diff comparing your current code against incoming code.|
+|**Resolve in Merge Editor**|Opens a 3-pane editor (`Incoming`, `Current`, and `Result`) for complex conflicts.|
+
+**Essential Command:**
+* `git merge --abort` - Cancels an in-progress merge and restores files to their pre-merge state.
+
+**Conflict Resolution Flow:**
+* `[Conflict] --edit & save--> [git add <file>] --git commit--> [Merge Commit]`
+
+**✏️ Learner's Note** - Inline accept/compare actions are built into `Visual Studio Code`; GitHub uses manual edits.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -150,18 +206,23 @@
 **Pro Git:**
 * **Remote Branches** - [Remote Branches][remote-branches-url].
 * **Remote Repositories** - [Working with Remotes][working-remotes-url].
+* **Basic Merge Conflicts** - [Basic Branching and Merging][basic-conflicts-url].
+* **Advanced Merging** - [Advanced Merging][advanced-merging-url].
 
 **Git Docs:**
 * **Fetching Changes** - [git-fetch][git-fetch-url].
 * **Pulling Changes** - [git-pull][git-pull-url].
 * **Publishing & Deleting Branches** - [git-push][git-push-url].
 * **Inspecting Remote Branches** - [git-branch][git-branch-url].
+* **Merging & Aborting** - [git-merge][git-merge-url].
 
 **GitHub Docs:**
 * **Managing Remotes** - [Managing remote repositories][github-remotes-url].
 * **Pushing Commits** - [Pushing commits to a remote repository][github-push-url].
 * **Getting Remote Changes** - [Getting changes from a remote repository][github-fetch-pull-url].
 * **Rejected Pushes** - [Dealing with non-fast-forward errors][github-non-ff-url].
+* **Merge Conflicts** - [About merge conflicts][github-conflicts-url].
+* **CLI Conflict Resolution** - [Resolving a merge conflict using the command line][github-resolve-cli-url].
 
 <!-- Web References -->
 [author-url]: https://github.com/actuallyhollow
@@ -178,6 +239,11 @@
 [github-push-url]: https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository
 [github-fetch-pull-url]: https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository
 [github-non-ff-url]: https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors
+[basic-conflicts-url]: https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts
+[advanced-merging-url]: https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging
+[git-merge-url]: https://git-scm.com/docs/git-merge
+[github-conflicts-url]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts
+[github-resolve-cli-url]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [content-license]: ../LICENSE
