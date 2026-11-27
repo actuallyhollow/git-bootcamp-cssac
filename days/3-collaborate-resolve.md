@@ -194,6 +194,76 @@ TrackerTest.executeActions();
 
 **✏️ Learner's Note** - Inline accept/compare actions are built into `Visual Studio Code`; GitHub uses manual edits.
 
+## 🤝 Pull Requests & Code Reviews ##
+**Collaborating via `Visual Studio Code`** - Propose, review, and merge branches into `origin/main` before syncing.
+
+### 📌 Understanding Pull Requests ###
+**Proposing Changes (`base/ <- compare/`)** - A Pull Request (PR) proposes merging a pushed branch into `origin/main`.
+
+**How Pull Requests Work:**
+* **Merge Direction (`base/ <- compare/`)** - `base/` is the receiving branch; `compare/` is the branch to merge.
+* **Creating in `Visual Studio Code`** - Open `GitHub Pull Requests` in the sidebar and click `Create Pull Request`.
+* **Title & Description Fields** - Use Conventional Commits (`type(scope): title` + `* notes`); 50/72 rule is optional.
+* **Live `compare/` Updates** - New pushes to `compare/` update the `Open` PR automatically for re-verification.
+
+**Pull Request States:**
+* **Open** - Active proposal under review or revision; new pushes to `compare/` appear here for re-verification.
+* **Merged** - Approved, conflict-free changes have been integrated into `base/`, locking the PR from further edits.
+* **Closed** - Proposal was canceled or declined without merging any of its commits into the `base/` branch.
+
+**Pull Request Flow in Action:**
+* `[feat/ (pushed)] --create PR--> [Open PR (main/ <- feat/)] --review & approve--> [Merged into origin/main]`
+
+**⭐️ Key Takeaway** - A Pull Request is a live GitHub collaboration feature, not a frozen snapshot or Git command.
+
+### 📌 Reviewing Code & Leaving Feedback ###
+**Inspecting Diffs** - Reviewers inspect line-by-line diffs in every modified file before approving a PR merge.
+
+**Reviewing in `Visual Studio Code` (`GitHub Pull Requests` Extension):**
+1. **Inspect Modified Files** - Expand the PR in `GitHub Pull Requests` panel and click a file under `Files` for diffs.
+2. **Add Inline Comments** - Hover beside any line number in the diff and click `+` to ask questions or suggest fixes.
+3. **Leave Overall Comments** - Use `Review Pull Request` at the bottom-left sidebar of the PR for general feedback.
+4. **Iterate on Feedback** - Commit fixes locally and click `Sync Changes` (or `git push`); new commits update the PR.
+
+**Review Verdicts:**
+|Verdict|When to Use|
+|---|---|
+|**Comment**|Leave general or inline feedback without approving or blocking the PR (works on any PR).|
+|**Approve**|Confirm a peer's changes look clean and tested, clearing the PR for merge (peers only).|
+|**Request Changes**|Flag bugs or missing fixes that must be resolved before merging (peers only).|
+
+**✏️ Learner's Note** - Peer PRs unlock `Approve` and `Request Changes` via `Comment` in `Review Pull Request`.
+
+### 📌 Merging Pull Requests ###
+**Integrating into `origin/main`** - Once reviewed and verified free of conflicts, merge the Pull Request into `base/`.
+
+**Merging in `Visual Studio Code` (`Pull Request #<n>` Tab):**
+1. **Check Merge Status** - Confirm `Pull Request #<n>` shows `This branch has no conflicts with the base branch`.
+2. **Select Merge Strategy** - Choose `Create Merge Commit` in `using method` and click `Merge Pull Request`.
+3. **Confirm & Delete Branch** - Click `Create Merge Commit` to confirm, then click `Delete Branch` afterward.
+
+**GitHub Merge Strategies:**
+|Strategy|How It Updates `base/` (`origin/main`)|
+|---|---|
+|**Create a merge commit**|Keeps all feature branch commits and adds a merge commit (`--no-ff` style).|
+|**Squash and merge**|Combines all feature commits into one clean commit on `origin/main`.|
+|**Rebase and merge**|Places feature commits linearly onto `origin/main` without a merge commit.|
+
+**⭐️ Key Takeaway** - Use **Create a merge commit** in this bootcamp so branch structure stays visible in `Graph`.
+
+### 📌 Post-Merge Cleanup & Local Sync ###
+**Finishing the Loop** - Sync the new merge commit back to local `main/` and delete the merged local branch.
+
+**Post-Merge Steps:**
+1. **Delete Remote Branch** - Click `Delete Branch` in `Pull Request #<n>` (or `git push origin --delete <branch>`).
+2. **Switch & Sync `main/`** - Click `Checkout 'main'` and `Sync Changes` (or run `git switch main` and `git pull`).
+3. **Delete Local Branch** - Select `Source Control > Branch > Delete Branch...` (or run `git branch -d <branch>`).
+
+**Post-Merge Sync Flow:**
+* `[PR Merged (origin/main)] --pull on main/--> [Local main/ Updated] --delete branch--> [Clean Workspace]`
+
+**✏️ Learner's Note** - Always sync `main/` before creating your next branch; `Delete Branch` affects only the remote.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -208,6 +278,7 @@ TrackerTest.executeActions();
 * **Remote Repositories** - [Working with Remotes][working-remotes-url].
 * **Basic Merge Conflicts** - [Basic Branching and Merging][basic-conflicts-url].
 * **Advanced Merging** - [Advanced Merging][advanced-merging-url].
+* **Contributing via GitHub** - [Contributing to a Project][progit-github-url].
 
 **Git Docs:**
 * **Fetching Changes** - [git-fetch][git-fetch-url].
@@ -223,6 +294,8 @@ TrackerTest.executeActions();
 * **Rejected Pushes** - [Dealing with non-fast-forward errors][github-non-ff-url].
 * **Merge Conflicts** - [About merge conflicts][github-conflicts-url].
 * **CLI Conflict Resolution** - [Resolving a merge conflict using the command line][github-resolve-cli-url].
+* **GitHub Flow** - [GitHub flow][github-flow-url].
+* **Pull Requests & Reviews** - [Pull requests][github-prs-url].
 
 <!-- Web References -->
 [author-url]: https://github.com/actuallyhollow
@@ -244,6 +317,9 @@ TrackerTest.executeActions();
 [git-merge-url]: https://git-scm.com/docs/git-merge
 [github-conflicts-url]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts
 [github-resolve-cli-url]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line
+[progit-github-url]: https://git-scm.com/book/en/v2/GitHub-Contributing-to-a-Project
+[github-flow-url]: https://docs.github.com/en/get-started/using-github/github-flow
+[github-prs-url]: https://docs.github.com/en/pull-requests
 <!-- File References -->
 [cssac-banner]: ../assets/0-cssac-banner.jpeg
 [content-license]: ../LICENSE
