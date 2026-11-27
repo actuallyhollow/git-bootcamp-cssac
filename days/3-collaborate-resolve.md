@@ -319,6 +319,39 @@ TrackerTest.executeActions();
 
 **⭐️ Key Takeaway** - The `inventory-tracker-java` repository is now a tested portfolio project with clean Git history.
 
+## ✏️ Summary ##
+**Foundational Takeaways:**
+* **Remote Tracking (`origin/<branch>`)** - Read-only local pointers tracking where branches last stood on GitHub.
+* **Fetching vs. Pulling** - `Fetch` downloads remote commits safely; `Sync Changes` fetches and merges updates.
+* **Merge Conflicts** - Occur when two divergent branches edit shared lines; resolved by selecting or combining edits.
+* **Pull Requests (`base/ <- compare/`)** - Live GitHub proposals to review and merge branches into `origin/main`.
+* **PR States & Verdicts** - `Open` PRs become `Merged` or `Closed` after `Comment`, `Approve`, or `Request Changes`.
+* **GitHub Merge Strategies** - Use `Create a merge commit` so branch shape stays visible in `Source Control > Graph`.
+* **Local Conflict Back-Merge** - Sync `main/` first, then merge it into your feature branch to fix PR conflicts.
+* **Post-Merge Cleanup** - Click `Delete Branch` in the PR, then select `Source Control > Branch > Delete Branch...`.
+
+**Git CLI Commands vs. `Visual Studio Code` GUI Commands:**
+|Git CLI Command|`Visual Studio Code` GUI Command|Purpose|
+|---|---|---|
+|`git fetch`|`Source Control > ... > Fetch`|Downloads remote commits and updates `origin/...` pointers safely.|
+|`git pull`|`Source Control > Sync Changes / ... > Pull`|Fetches remote commits and merges them into active branch.|
+|`git push -u origin <branch>`|`Publish Branch`|Uploads a new local branch to GitHub and sets upstream tracking.|
+|`git branch -r`|`Graph` (`origin/...` badges)|Lists remote-tracking branches fetched from your GitHub remote.|
+|`git merge <branch>`|`Source Control > Branch > Merge...`|Merges another branch into your active branch locally.|
+|`<<<<<<<` / `>>>>>>>` markers|`Resolve in Merge Editor`|Compares `Current` and `Incoming` edits to fix conflicts.|
+|`git merge --abort`|`Discard Merge` / `Abort Merge`|Cancels an unresolved merge and restores your pre-merge state.|
+|`git push origin --delete <branch>`|`Delete Branch` (PR)|Deletes a merged feature branch on the remote repository.|
+
+**Pull Requests & Reviews: `Visual Studio Code` vs. `GitHub Web UI`:**
+|Workflow Stage|`Visual Studio Code` (`GitHub Pull Requests`)|`GitHub Web UI`|
+|---|---|---|
+|Open PR|`Create Pull Request` (`base/` <- `compare/`).|`Pull requests > New pull request` (`base` <- `compare`).|
+|Inspect Diffs|Expand PR > `Files` and click any changed file.|Open `Files changed` on the Pull Request page.|
+|Inline Comments|Hover beside a diff line number and click `+`.|Hover beside a diff line number and click `+`.|
+|Submit Verdict|Pick `Comment`, `Approve`, or `Request Changes`.|Click `Review changes`, pick verdict, and submit.|
+|Fix Conflicts|Merge `main/` into feature branch locally and sync.|Use `Resolve conflicts` web editor (or fix locally).|
+|Merge & Clean|`Merge Pull Request` > confirm > `Delete Branch`.|`Merge pull request` > confirm > `Delete branch`.|
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
