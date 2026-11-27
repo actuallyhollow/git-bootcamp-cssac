@@ -264,6 +264,61 @@ TrackerTest.executeActions();
 
 **✏️ Learner's Note** - Always sync `main/` before creating your next branch; `Delete Branch` affects only the remote.
 
+## 💪 Guided Exercises ##
+**Practice Collaboration** - Build Inventory Tracker controller features via PRs, resolve conflicts, and sync `main/`.
+
+### 📌 Inventory Tracker Exercises ###
+**Exercise 1: Implement Item Actions & Open PR #1:**
+1. **Create `feat/tracker-summaries`** - From `main/`, use `+ Create new branch...` to create `feat/tracker-summaries`.
+2. **Create `feat/tracker-actions`** - Switch back to `main/` and create `feat/tracker-actions` from the same commit.
+3. **Implement Action Cases** - In `Tracker.java`, add cases `"1"`–`"3"` in `processOption()` for item actions.
+4. **Enable Action Tests** - In `Main.java`, uncomment `TrackerTest.executeActions();` inside `runTests()`.
+5. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
+6. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
+7. **Open PR #1** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-actions`.
+
+**Exercise 2: Review, Merge, and Sync PR #1:**
+1. **Inspect PR #1 Diffs** - Expand `Pull Request #1` under `Files` in the sidebar and open `Tracker.java`.
+2. **Add Inline Comment** - Hover beside any changed line number and click `+` to leave a review comment.
+3. **Check Merge Status** - Open `Pull Request #1` and confirm `This branch has no conflicts with the base branch`.
+4. **Merge Pull Request #1** - Pick `Create Merge Commit` in `using method`, click `Merge Pull Request`, and confirm.
+5. **Delete Remote Branch** - Click `Delete Branch` in `Pull Request #1` to remove `feat/tracker-actions` on GitHub.
+6. **Switch & Sync `main/`** - Click `Checkout 'main'` in `Pull Request #1`, then click `Sync Changes` to update.
+7. **Delete Local Branch** - Select `Source Control > Branch > Delete Branch...` to remove `feat/tracker-actions`.
+
+**✏️ Learner's Note** - `Sync Changes` updates local `main/` with PR #1's merge commit from GitHub automatically.
+
+**Exercise 3: Implement Item Summaries & Open PR #2:**
+1. **Switch to Parallel Branch** - Click the bottom-left branch name and switch to `feat/tracker-summaries` branch.
+2. **Implement Summary Cases** - In `Tracker.java`, add cases `"4"`–`"5"` in `processOption()` for summary actions.
+3. **Wire Tests & Startup** - In `Main.java`, uncomment `TrackerTest.execute();` and `tracker.start();`.
+4. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
+5. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
+6. **Open PR #2** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-summaries`.
+
+**Exercise 4: Resolve PR #2 Conflict & Merge:**
+1. **Inspect PR #2 Conflict** - GitHub blocks PR #2 because PR #1 already edited the same lines in `main/`.
+2. **Merge `main/` Into Branch** - On `feat/tracker-summaries`, select `Source Control > Branch > Merge...` > `main/`.
+3. **Resolve `Tracker.java`** - Under `Merge Changes`, click `Accept Both Changes` so cases `"1"`–`"5"` are all kept.
+4. **Resolve `Main.java`** - Click `Accept Current Change` in `Main.java` so `TrackerTest.execute();` runs all tests.
+5. **Verify & Commit Merge** - Run `Main.main()` to confirm all tests pass, stage both files, and commit the merge.
+6. **Push Resolution** - Click `Sync Changes` in `Source Control` so the merge commit updates PR #2 on GitHub.
+7. **Merge PR #2** - Open `Pull Request #2`, confirm conflicts are cleared, and merge via `Create Merge Commit`.
+8. **Clean Up Branches** - Click `Delete Branch` in PR #2, sync `main/`, and delete local `feat/tracker-summaries`.
+
+**⭐️ Key Takeaway** - Merging `main/` into your feature branch resolves PR conflicts locally before merging on GitHub.
+
+### 📌 Final Verification & Repository Graph ###
+**Portfolio Milestone** - Sync final `main/`, test the live Inventory Tracker app, and inspect your 3-day graph.
+
+**Guided Steps:**
+1. **Sync Final `main/`** - Switch to `main/` via the status bar and click `Sync Changes` in `Source Control`.
+2. **Run Full Application** - Run `Main.main()` to verify all four test suites pass and test the interactive menu.
+3. **Inspect Commit Graph** - Open `Source Control > Graph` to inspect all three days of commits and PR merge shapes.
+4. **Verify on GitHub** - Open your repository on GitHub and confirm both `Merged` PRs and final code appear.
+
+**⭐️ Key Takeaway** - The `inventory-tracker-java` repository is now a tested portfolio project with clean Git history.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
