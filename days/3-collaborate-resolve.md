@@ -413,7 +413,7 @@ TrackerTest.executeActions();
 [content-license]: ../LICENSE
 [code-license]: ../LICENSE-CODE
 [day-2]: ../days/2-manage-integrate.md
-[day-1-clone]: ../days/1-track-publish.md#-clone-the-bootcamp-repository
-[day-1-init]: ../days/1-track-publish.md#-initialize-your-repository
-[day-1-stage]: ../days/1-track-publish.md#-track-and-stage-changes
-[day-1-commit]: ../days/1-track-publish.md#-create-your-first-commit
+[day-2-prep]: ../days/2-manage-integrate.md#-preparation
+[day-2-pull]: ../days/2-manage-integrate.md#-pull-day-2-materials
+[day-2-starter]: ../days/2-manage-integrate.md#-bring-in-day-2-starter-files
+[day-2-baseline]: ../days/2-manage-integrate.md#-record-the-day-2-baseline
