@@ -39,6 +39,46 @@
 
 **⭐️ Key Takeaway** - Mastering local branching and safe recovery prepares you to sync and collaborate on GitHub.
 
+## 🚀 Preparation ##
+**Missed Day 2? Follow These Steps:**
+1. **Pull Day 3 Materials** - Use [Pull Day 2 Materials][day-2-pull] in Day 2 to pull updates in `git-bootcamp-cssac`.
+2. **Copy Day 2 Starter** - Follow [Bring In Day 2 Starter Files][day-2-starter] to set up `view/` and `Main.java`.
+3. **Copy Day 2 Solutions** - Copy `Dashboard.java` and `Main.java` from `solutions/manage-integrate/` into your repo.
+4. **Commit Day 2 Baseline** - Use [Record the Day 2 Baseline][day-2-baseline] to verify tests and commit your setup.
+
+**✏️ Learner's Note** - Missed Day 1 too? Complete [Day 2 Preparation][day-2-prep] first, then run the steps above.
+
+### 📌 Pull Day 3 Materials ###
+**Updating the Bootcamp Clone** - Use `git pull` to fetch Day 3 materials and the completed Day 2 solutions.
+
+**Guided Steps:**
+1. **Open the Bootcamp Clone** - In `Visual Studio Code`, select `File > Open Folder...` and open `git-bootcamp-cssac`.
+2. **Pull Day 3 Updates** - Pull the latest changes via `git pull` in the terminal or `Source Control > ... > Pull`.
+3. **Confirm New Materials** - Verify `days/3-collaborate-resolve.md` and `solutions/manage-integrate/` exist locally.
+
+**✏️ Learner's Note** - Confirm you are signed into GitHub in `Visual Studio Code` with `GitHub Pull Requests` active.
+
+### 📌 Bring In Day 3 Starter Files ###
+**Introducing the Controller Layer** - Extend `inventory-tracker-java` with `Tracker` and an updated `Main.java`.
+
+**Guided Steps:**
+1. **Create Controller Package** - Inside `src/main/.../inventory/` and `src/test/.../inventory/`, add `controller/`.
+2. **Copy Controller Files** - Copy `Tracker.java` and `TrackerTest.java` into their matching `controller/` folders.
+3. **Replace Entry Point** - Copy the updated `Main.java` to `src/main/.../inventory/`, replacing your existing file.
+
+**✏️ Learner's Note** - Copy **ONLY** those three new files from `git-bootcamp-cssac` into `inventory-tracker-java`.
+
+### 📌 Record the Day 3 Baseline ###
+**Locking In the Setup** - Verify existing tests compile, commit the starter files, and push `main` to GitHub.
+
+**Guided Steps:**
+1. **Verify Existing Tests** - Run `Main.java` to confirm `ItemTest`, `CatalogTest`, and `DashboardTest` all pass.
+2. **Stage Starter Files** - Stage `Tracker.java`, `TrackerTest.java`, and `Main.java` in `Source Control` panel.
+3. **Commit Baseline** - Commit with `chore(controller): import starter files` and verify `Source Control` is clean.
+4. **Push Baseline to GitHub** - Run `git push` or go to `Source Control > Sync Changes` to update `origin/main`.
+
+**✏️ Learner's Note** - Pushing this version ensures your upcoming feature branches and pull requests start on `main/`.
+
 ## 📖 Credits ##
 **Attribution & Licensing:**
 * **Author** - Prepared and delivered by [Omar Idris][author-url].
@@ -57,3 +97,7 @@
 [content-license]: ../LICENSE
 [code-license]: ../LICENSE-CODE
 [day-2]: ../days/2-manage-integrate.md
+[day-1-clone]: ../days/1-track-publish.md#-clone-the-bootcamp-repository
+[day-1-init]: ../days/1-track-publish.md#-initialize-your-repository
+[day-1-stage]: ../days/1-track-publish.md#-track-and-stage-changes
+[day-1-commit]: ../days/1-track-publish.md#-create-your-first-commit
