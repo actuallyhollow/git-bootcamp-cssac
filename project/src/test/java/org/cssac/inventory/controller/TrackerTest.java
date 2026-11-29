@@ -46,6 +46,7 @@ public final class TrackerTest {
         TrackerTest.testStartRecordWithNonIntegerQuantity();
         TrackerTest.testStartFetchDisplaysRetrievedItem();
         TrackerTest.testStartEraseDisplaysConfirmation();
+
         TrackerTest.testStartCountUnitsDisplaysResult();
         TrackerTest.testStartDisplayItemsDisplaysItems();
 
@@ -64,6 +65,17 @@ public final class TrackerTest {
         TrackerTest.testStartRecordWithNonIntegerQuantity();
         TrackerTest.testStartFetchDisplaysRetrievedItem();
         TrackerTest.testStartEraseDisplaysConfirmation();
+    }
+
+    /**
+     * Executes the {@link Tracker} inventory summary tests, preventing further execution upon
+     * encountering any failed assertion or unexpected exception.
+     *
+     * @throws AssertionError if any unit test assertion fails
+     */
+    public static void executeSummaries() throws AssertionError {
+        TrackerTest.testStartCountUnitsDisplaysResult();
+        TrackerTest.testStartDisplayItemsDisplaysItems();
     }
 
     /**
@@ -147,16 +159,15 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedOutput = String.format("%n----- Inventory Tracker Dashboard -----%n%n")
-                + String.format("Available Inventory Operations:%n")
-                + String.format("   1. Record a new item.%n")
-                + String.format("   2. Fetch an item by ID.%n")
-                + String.format("   3. Erase an item by ID.%n")
-                + String.format("   4. Count total available units.%n")
-                + String.format("   5. Display all items.%n")
-                + String.format("   0. Exit System.%n%n")
-                + "Enter the menu option: "
-                + String.format("%n----- Inventory Tracker Dashboard -----%n%n");
+
+        ByteArrayInputStream expectedIn = new ByteArrayInputStream(inputBytes);
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(expectedIn, expectedOut);
+        expectedDashboard.displayBanner();
+        expectedDashboard.displayMenu();
+        expectedDashboard.readInput("menu option");
+        expectedDashboard.displayBanner();
+        String expectedOutput = expectedOut.toString();
 
         // Act.
         tracker.start();
@@ -183,14 +194,22 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        boolean expectedResult = false;
+
+        ByteArrayInputStream expectedIn = new ByteArrayInputStream(inputBytes);
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(expectedIn, expectedOut);
+        expectedDashboard.displayBanner();
+        expectedDashboard.displayMenu();
+        expectedDashboard.readInput("menu option");
+        expectedDashboard.displayBanner();
+        String expectedOutput = expectedOut.toString();
 
         // Act.
         tracker.start();
-        boolean actualResult = validOut.toString().contains("Error:");
+        String actualOutput = validOut.toString();
 
         // Assert.
-        Test.doesEqual(expectedResult, actualResult);
+        Test.doesEqual(expectedOutput, actualOutput);
     }
 
     /**
@@ -210,7 +229,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("Error: Invalid menu option.%n%n");
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayError("Invalid menu option.");
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -238,7 +261,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("Item Recorded Successfully.%n%n");
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayConfirmation("Recorded");
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -266,7 +293,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("Error: Item quantity must be a valid integer.%n%n");
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayError("Item quantity must be a valid integer.");
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -296,8 +327,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("ID: %S, NAME: %s, QUANTITY: %,d.%n%n",
-                validItem.getId(), validItem.getName(), validItem.getQuantity());
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayItem(validItem);
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -326,7 +360,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("Item Erased Successfully.%n%n");
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayConfirmation("Erased");
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -356,7 +394,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("Total available units: 8.%n%n");
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayUnits(8);
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -388,10 +430,11 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
-        String expectedNotice = String.format("ID: %S, NAME: %s, QUANTITY: %,d.%n",
-                firstItem.getId(), firstItem.getName(), firstItem.getQuantity())
-                + String.format("ID: %S, NAME: %s, QUANTITY: %,d.%n%n",
-                secondItem.getId(), secondItem.getName(), secondItem.getQuantity());
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayItems(validCatalog.getItems());
+        String expectedNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
@@ -419,17 +462,32 @@ public final class TrackerTest {
         ByteArrayOutputStream validOut = new ByteArrayOutputStream();
         Dashboard validDashboard = new Dashboard(validIn, validOut);
         Tracker tracker = new Tracker(validCatalog, validDashboard);
+
+        ByteArrayOutputStream expectedOut = new ByteArrayOutputStream();
+        Dashboard expectedDashboard = new Dashboard(new ByteArrayInputStream(new byte[0]), expectedOut);
+        expectedDashboard.displayConfirmation("Recorded");
+        String recordedNotice = expectedOut.toString();
+        expectedOut.reset();
+        expectedDashboard.displayUnits(3);
+        String unitsNotice = expectedOut.toString();
+        expectedOut.reset();
+        expectedDashboard.displayConfirmation("Erased");
+        String erasedNotice = expectedOut.toString();
+        expectedOut.reset();
+        expectedDashboard.displayItems(new ArrayList<Item>());
+        String emptyNotice = expectedOut.toString();
         boolean expectedResult = true;
 
         // Act.
         tracker.start();
         String actualOutput = validOut.toString();
+        boolean actualResult = actualOutput.contains(recordedNotice)
+                && actualOutput.contains(unitsNotice)
+                && actualOutput.contains(erasedNotice)
+                && actualOutput.contains(emptyNotice);
 
         // Assert.
-        Test.doesEqual(expectedResult, actualOutput.contains(String.format("Item Recorded Successfully.%n%n")));
-        Test.doesEqual(expectedResult, actualOutput.contains(String.format("Total available units: 3.%n%n")));
-        Test.doesEqual(expectedResult, actualOutput.contains(String.format("Item Erased Successfully.%n%n")));
-        Test.doesEqual(expectedResult, actualOutput.contains(String.format("Inventory is currently empty.%n%n")));
+        Test.doesEqual(expectedResult, actualResult);
     }
 
     /**

@@ -271,11 +271,12 @@ TrackerTest.executeActions();
 **Exercise 1: Implement Item Actions & Open PR #1:**
 1. **Create `feat/tracker-summaries`** - From `main/`, use `+ Create new branch...` to create `feat/tracker-summaries`.
 2. **Create `feat/tracker-actions`** - Switch back to `main/` and create `feat/tracker-actions` from the same commit.
-3. **Implement Action Cases** - In `Tracker.java`, add cases `"1"`–`"3"` in `processOption()` for item actions.
-4. **Enable Action Tests** - In `Main.java`, uncomment `TrackerTest.executeActions();` inside `runTests()`.
-5. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
-6. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
-7. **Open PR #1** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-actions`.
+3. **Implement Action Cases** - In `Tracker.java`,  add cases `"1"`–`"3"` in `processOption()` next to the `// TODOs`.
+4. **Complete Action Displays** - Complete the display TODOs in `handleRecord()`, `handleFetch()`, and `handleErase()`.
+5. **Enable Action Tests** - In `Main.java`, uncomment `TrackerTest.executeActions();` inside `runTests()`.
+6. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
+7. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
+8. **Open PR #1** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-actions`.
 
 **Exercise 2: Review, Merge, and Sync PR #1:**
 1. **Inspect PR #1 Diffs** - Expand `Pull Request #1` under `Files` in the sidebar and open `Tracker.java`.
@@ -290,17 +291,18 @@ TrackerTest.executeActions();
 
 **Exercise 3: Implement Item Summaries & Open PR #2:**
 1. **Switch to Parallel Branch** - Click the bottom-left branch name and switch to `feat/tracker-summaries` branch.
-2. **Implement Summary Cases** - In `Tracker.java`, add cases `"4"`–`"5"` in `processOption()` for summary actions.
-3. **Wire Tests & Startup** - In `Main.java`, uncomment `TrackerTest.execute();` and `tracker.start();`.
-4. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
-5. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
-6. **Open PR #2** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-summaries`.
+2. **Implement Summary Cases** - In `Tracker.java`, add cases `"4"`–`"5"` in `processOption()` next to the `// TODOs`.
+3. **Complete Summary Displays** - Replace the display TODOs in `handleCountUnits()` and `handleDisplayItems()`.
+4. **Wire Tests & Startup** - In `Main.java`, uncomment `TrackerTest.executeSummaries();` and `tracker.start();`.
+5. **Verify & Commit** - Run `Main.main()` to verify tests, stage both files, and commit `feat(controller): ...`.
+6. **Publish Feature Branch** - Open `Source Control` (`Ctrl + Shift + G`) and click `Publish Branch` to upload.
+7. **Open PR #2** - In `GitHub Pull Requests`, click `Create Pull Request`, and set `main/ <- feat/tracker-summaries`.
 
 **Exercise 4: Resolve PR #2 Conflict & Merge:**
 1. **Inspect PR #2 Conflict** - GitHub blocks PR #2 because PR #1 already edited the same lines in `main/`.
 2. **Merge `main/` Into Branch** - On `feat/tracker-summaries`, select `Source Control > Branch > Merge...` > `main/`.
 3. **Resolve `Tracker.java`** - Under `Merge Changes`, click `Accept Both Changes` so cases `"1"`–`"5"` are all kept.
-4. **Resolve `Main.java`** - Click `Accept Current Change` in `Main.java` so `TrackerTest.execute();` runs all tests.
+4. **Resolve `Main.java`** - Click `Accept Both Changes` in `Main.java` so both `TrackerTest` suites run together.
 5. **Verify & Commit Merge** - Run `Main.main()` to confirm all tests pass, stage both files, and commit the merge.
 6. **Push Resolution** - Click `Sync Changes` in `Source Control` so the merge commit updates PR #2 on GitHub.
 7. **Merge PR #2** - Open `Pull Request #2`, confirm conflicts are cleared, and merge via `Create Merge Commit`.
