@@ -48,8 +48,8 @@ public final class Main {
         ItemTest.execute();
         CatalogTest.execute();
         DashboardTest.execute();
-        // TrackerTest.executeActions(); // TODO: Uncomment on feat/tracker-actions branch.
-        // TrackerTest.execute(); // TODO: Uncomment on feat/tracker-summaries branch.
+        // TrackerTest.executeActions();   // TODO: Uncomment on feat/tracker-actions branch.
+        // TrackerTest.executeSummaries(); // TODO: Uncomment on feat/tracker-summaries branch.
     }
 
     /**
