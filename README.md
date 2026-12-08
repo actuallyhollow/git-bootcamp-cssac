@@ -5,7 +5,7 @@
 An introductory, hands-on bootcamp focused on practical version control and collaborative software development using Git and GitHub. Through guided demonstrations and incremental exercises, participants will develop professional Git workflows while building and maintaining a Java-based Inventory Tracker project.
 
 ### 🚧 Status ###
-**Baseline Release** - This release offers the bootcamp overview, preparation guide, and working Java starter project.
+**Day 1 Release** - This release covers repository initialization, ignoring, staging, committing, and pushing to GitHub.
 
 ### 🎯 Goals ###
 1. **Understand Version Control** - Learn how Git tracks changes, records project history, and manages file lifecycle.
@@ -14,12 +14,12 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 4. **Explore Collaboration** - Synchronize remote repositories, create pull requests, and review code contributions.
 5. **Build a Project Portfolio** - Initialize, develop, and publish a Java Inventory Tracker with a clear Git history.
 
-### 📚 Outline ### 
+### 📚 Outline ###
 |Day|Topic|Coverage|
 |---|---|---|
-|Day 1|*Track & Publish*|Repository initialization, staging, commits, ignored files, and publishing to GitHub.|
+|[Day 1][day-1]|*Track & Publish*|Repository initialization, ignoring, staging, committing, and pushing to GitHub.|
 |Day 2|*Manage & Integrate*|Commit history, restoring changes, reverting commits, branching, and merging.|
-|Day 3|*Collaborate & Resolve*|Remote synchronization, GitHub pull requests, code reviews, and merge conflicts.|
+|Day 3|*Collaborate & Resolve*|Remote synchronization, GitHub pull requests, and resolving merge conflicts.|
 
 ### 🚀 Preparation ###
 *(Note: Participants **MUST** complete the following preparation steps before attending the bootcamp.)*
@@ -83,6 +83,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 [gitdocs-url]: https://git-scm.com/docs
 <!-- File References -->
 [cssac-banner]: ./assets/0-cssac-banner.jpeg
+[day-1]: ./days/1-track-publish.md
 [project-readme]: ./project/README.md
 [content-license]: ./LICENSE
 [code-license]: ./LICENSE-CODE
