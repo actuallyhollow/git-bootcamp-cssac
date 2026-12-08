@@ -2,6 +2,7 @@ package org.cssac.inventory;
 
 import org.cssac.inventory.model.CatalogTest;
 import org.cssac.inventory.model.ItemTest;
+import org.cssac.inventory.view.DashboardTest;
 
 /**
  * Serves as the main entry point of Inventory Tracker system.
@@ -37,8 +38,11 @@ public final class Main {
      * @throws AssertionError if any unit test assertion fails
      */
     private static void runTests() throws AssertionError {
+        ItemTest.execute();
         CatalogTest.execute();
-        // ItemTest.execute(); // TODO: Uncomment after the Catalog commit.
+        // DashboardTest.executeNotices(); // TODO: Uncomment on feat/dashboard-notices.
+        // DashboardTest.executeItems(); // TODO: Uncomment on feat/dashboard-items.
+        // DashboardTest.execute(); // TODO: Uncomment on feat/dashboard-input.
     }
 
     /**

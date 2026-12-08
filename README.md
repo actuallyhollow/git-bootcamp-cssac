@@ -5,7 +5,7 @@
 An introductory, hands-on bootcamp focused on practical version control and collaborative software development using Git and GitHub. Through guided demonstrations and incremental exercises, participants will develop professional Git workflows while building and maintaining a Java-based Inventory Tracker project.
 
 ### 🚧 Status ###
-**Day 1 Release** - This release covers repository initialization, ignoring, staging, committing, and pushing to GitHub.
+**Day 2 Release** - This release covers commit history, restoring changes, reverting commits, branching, and merging.
 
 ### 🎯 Goals ###
 1. **Understand Version Control** - Learn how Git tracks changes, records project history, and manages file lifecycle.
@@ -18,7 +18,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 |Day|Topic|Coverage|
 |---|---|---|
 |[Day 1][day-1]|*Track & Publish*|Repository initialization, ignoring, staging, committing, and pushing to GitHub.|
-|Day 2|*Manage & Integrate*|Commit history, restoring changes, reverting commits, branching, and merging.|
+|[Day 2][day-2]|*Manage & Integrate*|Commit history, restoring changes, reverting commits, branching, and merging.|
 |Day 3|*Collaborate & Resolve*|Remote synchronization, GitHub pull requests, and resolving merge conflicts.|
 
 ### 🚀 Preparation ###
@@ -84,6 +84,7 @@ An introductory, hands-on bootcamp focused on practical version control and coll
 <!-- File References -->
 [cssac-banner]: ./assets/0-cssac-banner.jpeg
 [day-1]: ./days/1-track-publish.md
+[day-2]: ./days/2-manage-integrate.md
 [project-readme]: ./project/README.md
 [content-license]: ./LICENSE
 [code-license]: ./LICENSE-CODE
