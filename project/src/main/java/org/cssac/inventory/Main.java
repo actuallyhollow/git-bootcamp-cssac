@@ -1,7 +1,14 @@
 package org.cssac.inventory;
 
+import java.util.ArrayList;
+import java.util.List;
+import org.cssac.inventory.controller.Tracker;
+import org.cssac.inventory.controller.TrackerTest;
+import org.cssac.inventory.model.Catalog;
 import org.cssac.inventory.model.CatalogTest;
+import org.cssac.inventory.model.Item;
 import org.cssac.inventory.model.ItemTest;
+import org.cssac.inventory.view.Dashboard;
 import org.cssac.inventory.view.DashboardTest;
 
 /**
@@ -40,16 +47,34 @@ public final class Main {
     private static void runTests() throws AssertionError {
         ItemTest.execute();
         CatalogTest.execute();
-        // DashboardTest.executeNotices(); // TODO: Uncomment on feat/dashboard-notices.
-        // DashboardTest.executeItems(); // TODO: Uncomment on feat/dashboard-items.
-        // DashboardTest.execute(); // TODO: Uncomment on feat/dashboard-input.
+        DashboardTest.execute();
+        // TrackerTest.executeActions();   // TODO: Uncomment on feat/tracker-actions branch.
+        // TrackerTest.executeSummaries(); // TODO: Uncomment on feat/tracker-summaries branch.
     }
 
     /**
      * Initializes dependencies and launches the Inventory Tracker system.
      */
     private static void runSystem() {
-        System.out.println("Inventory Tracker: No features implemented yet.");
+        List<Item> items = new ArrayList<Item>();
+        Catalog catalog = new Catalog(items);
+        Dashboard dashboard = new Dashboard(System.in, System.out);
+        Tracker tracker = new Tracker(catalog, dashboard);
+
+        try {
+            // tracker.start(); // TODO: Uncomment on feat/tracker-summaries branch.
+        } catch(Exception exception) {
+            String message = exception.getMessage();
+
+            if((message == null) || (message.isBlank() == true)) {
+                message = "An unexpected system error occurred.";
+            }
+
+            dashboard.displayError(message);
+            dashboard.displayMenu();
+        } finally {
+            dashboard.closeStream();
+        }
     }
 
 }
